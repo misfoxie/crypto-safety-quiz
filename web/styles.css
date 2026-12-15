@@ -333,15 +333,15 @@ body {
   background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%);
 }
 .hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-block;
+  max-width: 100%;
   background: var(--primary-soft);
   border: 1px solid var(--primary-border);
   color: var(--primary);
   font-size: 0.84rem;
   font-weight: 700;
-  padding: 7px 16px;
+  line-height: 1.45;
+  padding: 8px 16px;
   border-radius: 999px;
   margin-bottom: 22px;
 }
@@ -972,4 +972,53 @@ body {
   text-align: center;
   font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+/* Mobile Responsive Polish */
+@media (max-width: 600px) {
+  .container { padding: 0 14px; }
+  .topbar-inner { padding-top: 12px; padding-bottom: 12px; gap: 12px; }
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 6px;
+  }
+  .nav-tab {
+    padding: 9px 10px;
+    font-size: 0.8rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .main-content { padding-top: 20px; padding-bottom: 48px; }
+  .card { padding: 22px 18px; border-radius: 18px; }
+  .hero-card { padding: 28px 18px; }
+  .hero-badge {
+    font-size: 0.78rem;
+    padding: 8px 14px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+  .hero-desc { font-size: 0.95rem; margin-bottom: 24px; }
+  .mode-card { padding: 16px; }
+  .btn-lg { width: 100%; padding: 15px 18px; font-size: 0.96rem; }
+  .wallet-hud { padding: 16px 18px; gap: 14px; }
+  .wallet-balance { font-size: 1.65rem; }
+  .wallet-stats { width: 100%; justify-content: space-between; gap: 12px; }
+  .scenario-title { font-size: 1.22rem; }
+  .scenario-prompt { padding: 14px 16px; font-size: 0.95rem; }
+  .option-btn { padding: 14px 14px; gap: 10px; flex-wrap: wrap; font-size: 0.92rem; }
+  .option-tag { margin-left: 40px; }
+  .answer-toast {
+    width: calc(100% - 28px);
+    max-width: 380px;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.86rem;
+    padding: 10px 16px;
+  }
+  .count-picker { padding: 14px 16px; }
+  .count-pill { min-width: 54px; padding: 8px 8px; font-size: 0.82rem; }
 }
