@@ -102,9 +102,18 @@
     newbieDisplay.textContent = `${newbieQuizCount} ${newbieQuizCount === 1 ? "quiz" : "quizzes"}`;
     btnStartNewbie.textContent = `Start Simulation (${newbieQuizCount} Qs) with $10,000 →`;
     newbiePills.forEach((p) => {
-      const c = p.dataset.count === "all" ? maxLen : parseInt(p.dataset.count, 10);
+      const isAll = p.dataset.count === "all";
+      const c = isAll ? maxLen : parseInt(p.dataset.count, 10);
+      if (isAll) {
+        p.textContent = `All (${maxLen})`;
+        p.classList.remove("hidden");
+        p.disabled = false;
+      } else {
+        const tooBig = c >= maxLen;
+        p.classList.toggle("hidden", tooBig);
+        p.disabled = tooBig;
+      }
       p.classList.toggle("active", c === newbieQuizCount);
-      p.disabled = c > maxLen;
     });
   }
 
