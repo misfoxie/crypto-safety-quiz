@@ -1,0 +1,108 @@
+{
+  "total_records": 18773,
+  "total_documented_loss_usd": 27695776770.13,
+  "by_source": {
+    "defillama_hacks": 1405,
+    "cryptoscamdb": 9889,
+    "forta_phishing": 6726,
+    "forta_malicious_contracts": 753
+  },
+  "by_reason": [
+    {
+      "id": "fake_wallet_phishing",
+      "title": "Fake Wallet & Seed Phrase Phishing",
+      "incident_count": 11253,
+      "total_documented_loss_usd": 2504783000.0
+    },
+    {
+      "id": "trust_trading_giveaway",
+      "title": "Fake Giveaways & 'Send 1, Get 2' Scams",
+      "incident_count": 3446,
+      "total_documented_loss_usd": 0
+    },
+    {
+      "id": "fake_airdrop_drainer",
+      "title": "Fake Airdrops & Malicious Wallet Approvals (Drainers)",
+      "incident_count": 1673,
+      "total_documented_loss_usd": 18142000.0
+    },
+    {
+      "id": "smart_contract_exploit",
+      "title": "Smart Contract Bugs & DeFi Protocol Exploits",
+      "incident_count": 819,
+      "total_documented_loss_usd": 2959984899.58
+    },
+    {
+      "id": "fake_exchange_investment",
+      "title": "Fake Exchanges, Pig Butchering & Guaranteed-Return Scams",
+      "incident_count": 689,
+      "total_documented_loss_usd": 0
+    },
+    {
+      "id": "oracle_price_manipulation",
+      "title": "Flash Loan & Oracle Price Manipulation",
+      "incident_count": 165,
+      "total_documented_loss_usd": 900293342.0
+    },
+    {
+      "id": "bridge_cross_chain_hack",
+      "title": "Cross-Chain Bridge Hacks",
+      "incident_count": 137,
+      "total_documented_loss_usd": 3746169519.55
+    },
+    {
+      "id": "malware_infostealer",
+      "title": "Crypto Malware, Fake Apps & Clipboard Hijackers",
+      "incident_count": 120,
+      "total_documented_loss_usd": 0
+    },
+    {
+      "id": "frontend_dns_hijack",
+      "title": "Website / DNS Hijacks & Compromised Frontends",
+      "incident_count": 117,
+      "total_documented_loss_usd": 7988718067.0
+    },
+    {
+      "id": "impersonation_social_engineering",
+      "title": "Fake Support DMs & Social Engineering",
+      "incident_count": 107,
+      "total_documented_loss_usd": 445325513.0
+    },
+    {
+      "id": "private_key_seed_leak",
+      "title": "Private Key / Seed Phrase Compromise & Unsafe Storage",
+      "incident_count": 102,
+      "total_documented_loss_usd": 4966987269.0
+    },
+    {
+      "id": "cex_hack_custody_failure",
+      "title": "Centralized Exchange (CEX) Hacks & Custody Collapse",
+      "incident_count": 67,
+      "total_documented_loss_usd": 3495257000.0
+    },
+    {
+      "id": "rug_pull_exit_scam",
+      "title": "Rug Pulls, Admin Drains & Exit Scams",
+      "incident_count": 42,
+      "total_documented_loss_usd": 284680316.0
+    },
+    {
+      "id": "governance_market_manipulation",
+      "title": "DAO Governance Attacks & Market Manipulation",
+      "incident_count": 36,
+      "total_documented_loss_usd": 385435844.0
+    },
+    {
+      "id": "malicious_token_honeypot",
+      "title": "Honeypot Tokens & Malicious Smart Contracts",
+      "incident_count": 0,
+      "total_documented_loss_usd": 0
+    },
+    {
+      "id": "wrong_network_address_error",
+      "title": "Wrong Network, Typo, Missing Memo/Tag & Address Poisoning",
+      "incident_count": 0,
+      "total_documented_loss_usd": 0
+    }
+  ]
+}

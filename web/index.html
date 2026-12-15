@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Get Rekt - Interactive Crypto Safety Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261215b" />
+</head>
+<body>
+  <div id="fx-layer" aria-hidden="true"></div>
+  <div id="screen-flash" class="screen-flash" aria-hidden="true"></div>
+  <div id="answer-toast" class="answer-toast" role="status" aria-live="polite"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <div class="brand-title">Don't Get Rekt</div>
+          <div class="brand-sub">Crypto Safety Simulator for Newbies</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="quiz" role="tab" aria-selected="true">🎮 Newbie Quiz</button>
+        <button class="nav-tab" data-tab="pro" role="tab" aria-selected="false">🧠 Pro Game (75)</button>
+        <button class="nav-tab" data-tab="reasons" role="tab" aria-selected="false">📚 16 Loss Reasons</button>
+        <button class="nav-tab" data-tab="explorer" role="tab" aria-selected="false">🔍 Real Hacks Explorer</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== TAB 1: SURVIVAL QUIZ ==================== -->
+    <section id="tab-quiz" class="tab-panel active">
+      <!-- Intro / Mode Selector -->
+      <div id="quiz-start" class="card hero-card">
+        <div class="hero-badge">Backed by <span id="stat-total-incidents">18,773</span> real crypto hacks &amp; scams (<span id="stat-total-usd">$27.7B</span> lost)</div>
+        <h1>Can You Keep Your <span class="accent">$10,000</span> Crypto Wallet Alive?</h1>
+        <p class="hero-desc">
+          Learn what to do, and what <strong>never</strong> to do, in crypto through real-world traps.
+          Pick the wrong answer, and watch <strong>exactly what happens to your wallet</strong> (without losing real money).
+        </p>
+
+        <div class="mode-grid">
+          <button class="mode-card selected" data-mode="all">
+            <div class="mode-emoji">🔥</div>
+            <div class="mode-title">Full Survival Mode</div>
+            <div class="mode-meta" id="mode-count-all">17 real scenarios • All levels</div>
+          </button>
+          <button class="mode-card" data-mode="beginner">
+            <div class="mode-emoji">🌱</div>
+            <div class="mode-title">Newbie Essentials</div>
+            <div class="mode-meta" id="mode-count-beginner">Core scams, phishing &amp; wallet basics</div>
+          </button>
+          <button class="mode-card" data-mode="intermediate">
+            <div class="mode-emoji">⚡</div>
+            <div class="mode-title">DeFi &amp; Advanced Traps</div>
+            <div class="mode-meta" id="mode-count-intermediate">Honeypots, rugs, bridges &amp; hijacks</div>
+          </button>
+        </div>
+
+        <div class="count-picker">
+          <div class="count-picker-top">
+            <span class="count-picker-label">How many quizzes do you want to try?</span>
+            <span id="newbie-count-display" class="count-picker-val">17 quizzes</span>
+          </div>
+          <div class="count-pills" id="newbie-count-pills">
+            <button type="button" class="count-pill" data-count="5">5</button>
+            <button type="button" class="count-pill" data-count="10">10</button>
+            <button type="button" class="count-pill active" data-count="all">All</button>
+          </div>
+          <input type="range" id="newbie-count-slider" class="count-slider" min="1" max="17" value="17" />
+        </div>
+
+        <button id="btn-start-quiz" class="btn btn-primary btn-lg">Start Simulation with $10,000 →</button>
+      </div>
+
+      <!-- Active Quiz Arena -->
+      <div id="quiz-arena" class="hidden">
+        <!-- Live Simulated Wallet HUD -->
+        <div id="wallet-hud" class="wallet-hud">
+          <div class="wallet-left">
+            <div class="wallet-label">SIMULATED WALLET BALANCE</div>
+            <div class="wallet-balance-row">
+              <span id="wallet-balance" class="wallet-balance">$10,000</span>
+              <span id="wallet-delta" class="wallet-delta hidden">-$0</span>
+            </div>
+            <div class="wallet-bar-track">
+              <div id="wallet-bar-fill" class="wallet-bar-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="wallet-stats">
+            <div class="hud-stat">
+              <span class="hud-stat-label">SCENARIO</span>
+              <span id="hud-progress" class="hud-stat-val">1 / 17</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-stat-label">SAFE STREAK</span>
+              <span id="hud-streak" class="hud-stat-val">0 🔥</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-stat-label">STATUS</span>
+              <span id="hud-status" class="status-pill status-safe">PROTECTED</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scenario Card -->
+        <div id="scenario-card" class="card scenario-card">
+          <div class="scenario-meta">
+            <span id="q-difficulty" class="badge badge-beginner">BEGINNER</span>
+            <span id="q-category" class="badge badge-cat">Phishing</span>
+            <span id="q-stake" class="stake-pill">At Risk: $1,500</span>
+          </div>
+
+          <h2 id="q-title" class="scenario-title">Scenario Title</h2>
+          <div id="q-prompt" class="scenario-prompt">Scenario description goes here...</div>
+
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Consequence / Outcome Panel (shown after answering) -->
+        <div id="outcome-panel" class="card outcome-panel hidden">
+          <div id="outcome-header" class="outcome-header">
+            <div id="outcome-icon" class="outcome-icon">💀</div>
+            <div>
+              <div id="outcome-kicker" class="outcome-kicker">WRONG CHOICE: SIMULATION TRIGGERED</div>
+              <h3 id="outcome-title" class="outcome-title">Your Wallet Was Drained!</h3>
+            </div>
+          </div>
+
+          <!-- Animated 3-Step Chain Reaction for Wrong Answers -->
+          <div id="consequence-steps" class="consequence-steps hidden">
+            <div class="c-step">
+              <div class="c-step-num">STEP 1 • ACTION</div>
+              <div id="c-step-1" class="c-step-text">You confirm the unsafe action</div>
+            </div>
+            <div class="c-step">
+              <div class="c-step-num">STEP 2 • EXPLOIT</div>
+              <div id="c-step-2" class="c-step-text">Attacker captures access or funds</div>
+            </div>
+            <div class="c-step">
+              <div class="c-step-num">STEP 3 • RESULT</div>
+              <div id="c-step-3" class="c-step-text">Irreversible loss on the blockchain</div>
+            </div>
+          </div>
+
+          <!-- Fake On-Chain Transaction Receipt for Wrong Answers -->
+          <div id="tx-receipt" class="tx-receipt hidden">
+            <div class="tx-row"><span>TX STATUS</span><span class="tx-bad">● CONFIRMED • IRREVERSIBLE</span></div>
+            <div class="tx-row"><span>FUNDS LOST</span><span id="tx-lost-amount" class="tx-bad mono">-$1,500.00</span></div>
+            <div class="tx-row"><span>DESTINATION</span><span id="tx-attacker" class="mono">0x7f3a...9e1b (Labeled: Scammer / Drainer)</span></div>
+            <div class="tx-row"><span>REFUNDABLE?</span><span class="tx-bad">NO: Blockchain transactions cannot be undone</span></div>
+          </div>
+
+          <div class="outcome-section">
+            <div class="outcome-label">WHAT JUST HAPPENED TO YOU</div>
+            <p id="outcome-explanation" class="outcome-text"></p>
+          </div>
+
+          <div class="lesson-box">
+            <div class="lesson-label">✅ GOLDEN RULE: WHAT TO DO INSTEAD</div>
+            <p id="outcome-lesson"></p>
+          </div>
+
+          <div class="real-proof-box">
+            <div class="real-proof-header">
+              <span>📊 REAL-WORLD PROOF FROM OUR DATASET</span>
+              <span id="proof-stats" class="proof-stats"></span>
+            </div>
+            <div id="proof-examples" class="proof-examples"></div>
+          </div>
+
+          <div class="outcome-actions">
+            <button id="btn-next-question" class="btn btn-primary btn-lg">Next Scenario →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- End-of-Quiz Survival Report -->
+      <div id="quiz-results" class="card results-card hidden">
+        <div id="result-badge-icon" class="result-emoji">🏆</div>
+        <div class="result-kicker">SIMULATION COMPLETE</div>
+        <h2 id="result-rank" class="result-rank">Hardware Wallet Legend</h2>
+        <p id="result-summary" class="result-summary"></p>
+
+        <div class="results-grid">
+          <div class="result-stat-box">
+            <div class="rs-label">FINAL WALLET</div>
+            <div id="res-wallet" class="rs-val">$10,000</div>
+          </div>
+          <div class="result-stat-box">
+            <div class="rs-label">SURVIVAL SCORE</div>
+            <div id="res-score" class="rs-val">17 / 17</div>
+          </div>
+          <div class="result-stat-box">
+            <div class="rs-label">TOTAL LOST</div>
+            <div id="res-lost" class="rs-val text-danger">$0</div>
+          </div>
+          <div class="result-stat-box">
+            <div class="rs-label">BEST STREAK</div>
+            <div id="res-streak" class="rs-val">17 🔥</div>
+          </div>
+        </div>
+
+        <div id="missed-section" class="missed-section hidden">
+          <h3>⚠️ Traps That Caught You (Review These!)</h3>
+          <div id="missed-list" class="missed-list"></div>
+        </div>
+
+        <div class="results-actions">
+          <button id="btn-retry-missed" class="btn btn-danger hidden">🔁 Retry Missed Scenarios</button>
+          <button id="btn-restart-all" class="btn btn-primary">Play Again</button>
+          <button id="btn-go-reasons" class="btn btn-secondary">Study All 16 Loss Reasons</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PRO GAME (75 SCENARIOS) ==================== -->
+    <section id="tab-pro" class="tab-panel">
+      <div class="card hero-card pro-hero-card">
+        <div class="hero-badge pro-badge">🧠 Pro Security Gauntlet • 75 Genuine Advanced Scenarios</div>
+        <h1>Think You're a Crypto Pro? Protect <span class="accent">$50,000</span>.</h1>
+        <p class="hero-desc">
+          Built for experienced DeFi users, builders, and traders. Face <strong>75 real-world advanced traps</strong>:
+          Permit2 drainers, Safe blind-signing, ERC-4626 inflation, LRT looping, MEV sandwiches, Lazarus <code>npm</code> repos, Solana <code>SetAuthority</code>, Telegram bots, and Flashbots rescues.
+          Every mistake costs <strong>$10,000</strong>. Hit <strong>$0</strong> and you're forced out.
+        </p>
+
+        <div class="count-picker pro-count-picker">
+          <div class="count-picker-top">
+            <span class="count-picker-label">Choose how many Pro quizzes to play</span>
+            <span id="pro-count-display" class="count-picker-val">25 quizzes</span>
+          </div>
+          <div class="count-pills" id="pro-count-pills">
+            <button type="button" class="count-pill" data-count="10">10</button>
+            <button type="button" class="count-pill active" data-count="25">25</button>
+            <button type="button" class="count-pill" data-count="50">50</button>
+            <button type="button" class="count-pill" data-count="75">All (75)</button>
+          </div>
+          <input type="range" id="pro-count-slider" class="count-slider" min="1" max="75" value="25" />
+        </div>
+
+        <button id="btn-start-pro" class="btn btn-primary btn-lg">Start Pro Gauntlet (25 Qs) with $50,000 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 16 LOSS REASONS ==================== -->
+    <section id="tab-reasons" class="tab-panel">
+      <div class="section-header">
+        <h2>16 Core Reasons People Lose Money in Crypto</h2>
+        <p>Every incident across our <strong>18,773-record dataset</strong> maps into one of these 16 root causes. Study what NOT to do, and what happens if you slip up.</p>
+      </div>
+      <div id="reasons-grid" class="reasons-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: REAL HACKS EXPLORER ==================== -->
+    <section id="tab-explorer" class="tab-panel">
+      <div class="section-header">
+        <h2>Real-World Crypto Hacks &amp; Scams Explorer</h2>
+        <p>Search 280 highlighted high-impact hacks &amp; individual scams sampled from our full <strong>18,773-record</strong> collection (DeFiLlama + CryptoScamDB + Forta).</p>
+      </div>
+
+      <div class="explorer-controls card">
+        <input type="text" id="explorer-search" class="input" placeholder="Search by project name, chain (e.g. Ethereum, Bitcoin), or reason..." />
+        <select id="explorer-reason-filter" class="select">
+          <option value="all">All 16 Loss Reasons</option>
+        </select>
+        <select id="explorer-source-filter" class="select">
+          <option value="all">All Sources</option>
+          <option value="defillama_hacks">DeFiLlama Hacks (USD Tracked)</option>
+          <option value="cryptoscamdb">CryptoScamDB (Individual Scams)</option>
+        </select>
+      </div>
+
+      <div id="explorer-count" class="explorer-count"></div>
+      <div id="explorer-list" class="explorer-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Built for crypto safety education • Data sourced from DeFiLlama Hacks API, CryptoScamDB &amp; Forta Network • Simulated balances only.
+    </div>
+  </footer>
+
+  <script src="data/app_data.js?v=20261215b"></script>
+  <script src="app.js?v=20261215b"></script>
+</body>
+</html>

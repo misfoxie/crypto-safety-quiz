@@ -1,0 +1,12 @@
+# Raw downloaded datasets (regenerate anytime with: python fetch_datasets.py)
+raw_data/
+
+# Large full CSV/JSON dumps (regenerate anytime with: python build_dataset.py)
+output/crypto_losses_dataset.json
+output/crypto_losses_dataset.csv
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

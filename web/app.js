@@ -1,0 +1,649 @@
+(function () {
+  const DATA = window.CRYPTO_SAFETY_DATA;
+  if (!DATA) {
+    console.error("CRYPTO_SAFETY_DATA not loaded.");
+    return;
+  }
+
+  // Helpers
+  const fmtMoney = (n) => {
+    if (n === null || n === undefined) return "Undisclosed";
+    if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+    if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+    if (n >= 1e3) return "$" + Math.round(n).toLocaleString();
+    return "$" + Math.round(n);
+  };
+  const fmtExact = (n) => "$" + Math.max(0, Math.round(n)).toLocaleString();
+  const esc = (s) =>
+    String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  // Populate Hero Stats
+  document.getElementById("stat-total-incidents").textContent =
+    DATA.summary.total_records.toLocaleString();
+  document.getElementById("stat-total-usd").textContent = fmtMoney(
+    DATA.summary.total_documented_loss_usd
+  );
+
+  const beginnerCount = DATA.quiz_bank.filter((q) => q.difficulty === "beginner").length;
+  const interCount = DATA.quiz_bank.filter((q) => q.difficulty !== "beginner").length;
+  document.getElementById("mode-count-all").textContent = `${DATA.quiz_bank.length} real scenarios • All levels`;
+  document.getElementById("mode-count-beginner").textContent = `${beginnerCount} beginner scenarios • Core scams & wallets`;
+  document.getElementById("mode-count-intermediate").textContent = `${interCount} DeFi & advanced traps`;
+
+  // ==================== TAB NAVIGATION ====================
+  const navTabs = document.querySelectorAll(".nav-tab");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  function switchTab(tabName) {
+    navTabs.forEach((b) => {
+      const active = b.dataset.tab === tabName;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    tabPanels.forEach((p) => {
+      p.classList.toggle("active", p.id === "tab-" + tabName);
+    });
+  }
+  navTabs.forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+
+  // ==================== QUIZ STATE ====================
+  let startBalance = 10000;
+  let currentGameType = "newbie"; // "newbie" or "pro"
+  let selectedMode = "all";
+  let newbieQuizCount = DATA.quiz_bank.length;
+  let proQuizCount = Math.min(25, (DATA.pro_quiz_bank || []).length);
+  let activeQuestions = [];
+  let currentIdx = 0;
+  let walletBalance = startBalance;
+  let totalLost = 0;
+  let correctCount = 0;
+  let streak = 0;
+  let bestStreak = 0;
+  let missedQuestions = [];
+  let answered = false;
+
+  const elStart = document.getElementById("quiz-start");
+  const elArena = document.getElementById("quiz-arena");
+  const elResults = document.getElementById("quiz-results");
+  const elHud = document.getElementById("wallet-hud");
+  const elBalance = document.getElementById("wallet-balance");
+  const elDelta = document.getElementById("wallet-delta");
+  const elBarFill = document.getElementById("wallet-bar-fill");
+  const elProgress = document.getElementById("hud-progress");
+  const elStreak = document.getElementById("hud-streak");
+  const elStatus = document.getElementById("hud-status");
+
+  const elScenarioCard = document.getElementById("scenario-card");
+  const elOutcomePanel = document.getElementById("outcome-panel");
+
+  function getNewbiePool() {
+    if (selectedMode === "beginner") {
+      return DATA.quiz_bank.filter((q) => q.difficulty === "beginner");
+    }
+    if (selectedMode === "intermediate") {
+      return DATA.quiz_bank.filter((q) => q.difficulty !== "beginner");
+    }
+    return [...DATA.quiz_bank];
+  }
+
+  const newbieSlider = document.getElementById("newbie-count-slider");
+  const newbieDisplay = document.getElementById("newbie-count-display");
+  const newbiePills = document.querySelectorAll("#newbie-count-pills .count-pill");
+  const btnStartNewbie = document.getElementById("btn-start-quiz");
+
+  function syncNewbieCountUI(val) {
+    const maxLen = getNewbiePool().length;
+    newbieSlider.max = maxLen;
+    newbieQuizCount = Math.max(1, Math.min(val, maxLen));
+    newbieSlider.value = newbieQuizCount;
+    newbieDisplay.textContent = `${newbieQuizCount} ${newbieQuizCount === 1 ? "quiz" : "quizzes"}`;
+    btnStartNewbie.textContent = `Start Simulation (${newbieQuizCount} Qs) with $10,000 →`;
+    newbiePills.forEach((p) => {
+      const c = p.dataset.count === "all" ? maxLen : parseInt(p.dataset.count, 10);
+      p.classList.toggle("active", c === newbieQuizCount);
+      p.disabled = c > maxLen;
+    });
+  }
+
+  newbiePills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const maxLen = getNewbiePool().length;
+      const val = pill.dataset.count === "all" ? maxLen : parseInt(pill.dataset.count, 10);
+      syncNewbieCountUI(val);
+    });
+  });
+  newbieSlider.addEventListener("input", () => syncNewbieCountUI(parseInt(newbieSlider.value, 10)));
+
+  // Mode selection (Newbie)
+  document.querySelectorAll(".mode-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      document.querySelectorAll(".mode-card").forEach((c) => c.classList.remove("selected"));
+      card.classList.add("selected");
+      selectedMode = card.dataset.mode;
+      syncNewbieCountUI(getNewbiePool().length);
+    });
+  });
+  syncNewbieCountUI(DATA.quiz_bank.length);
+
+  // Question-count picker (Pro)
+  const proMax = (DATA.pro_quiz_bank || []).length;
+  const proSlider = document.getElementById("pro-count-slider");
+  const proDisplay = document.getElementById("pro-count-display");
+  const proPills = document.querySelectorAll("#pro-count-pills .count-pill");
+  const btnStartPro = document.getElementById("btn-start-pro");
+
+  function syncProCountUI(val) {
+    proSlider.max = proMax;
+    proQuizCount = Math.max(1, Math.min(val, proMax));
+    proSlider.value = proQuizCount;
+    proDisplay.textContent = `${proQuizCount} ${proQuizCount === 1 ? "quiz" : "quizzes"}`;
+    btnStartPro.textContent = `Start Pro Gauntlet (${proQuizCount} Qs) with $50,000 →`;
+    proPills.forEach((p) => {
+      const c = parseInt(p.dataset.count, 10);
+      p.classList.toggle("active", c === proQuizCount);
+    });
+  }
+
+  proPills.forEach((pill) => {
+    pill.addEventListener("click", () => syncProCountUI(parseInt(pill.dataset.count, 10)));
+  });
+  proSlider.addEventListener("input", () => syncProCountUI(parseInt(proSlider.value, 10)));
+  syncProCountUI(proQuizCount);
+
+  function startQuiz(customList, gameType) {
+    currentGameType = gameType || "newbie";
+    startBalance = currentGameType === "pro" ? 50000 : 10000;
+
+    if (customList && customList.length) {
+      activeQuestions = shuffleArray(customList);
+    } else if (currentGameType === "pro") {
+      const pool = shuffleArray(DATA.pro_quiz_bank || []);
+      activeQuestions = pool.slice(0, proQuizCount);
+    } else {
+      const pool = shuffleArray(getNewbiePool());
+      activeQuestions = pool.slice(0, newbieQuizCount);
+    }
+
+    currentIdx = 0;
+    walletBalance = startBalance;
+    totalLost = 0;
+    correctCount = 0;
+    streak = 0;
+    bestStreak = 0;
+    missedQuestions = [];
+
+    switchTab("quiz");
+    if (currentGameType === "pro") {
+      navTabs.forEach((b) => {
+        const isPro = b.dataset.tab === "pro";
+        b.classList.toggle("active", isPro);
+        b.setAttribute("aria-selected", isPro ? "true" : "false");
+      });
+    }
+    elStart.classList.add("hidden");
+    elResults.classList.add("hidden");
+    elArena.classList.remove("hidden");
+
+    updateHud(0, "neutral");
+    renderQuestion();
+  }
+
+  function animateBalance(fromVal, toVal) {
+    const duration = 520;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const cur = fromVal + (toVal - fromVal) * eased;
+      elBalance.textContent = fmtExact(cur);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  let toastTimer = null;
+  function showAnswerFeedback(isCorrect, text) {
+    const toast = document.getElementById("answer-toast");
+    const flash = document.getElementById("screen-flash");
+    if (flash) {
+      flash.className = "screen-flash";
+      void flash.offsetWidth;
+      flash.classList.add(isCorrect ? "flash-safe" : "flash-wrong");
+    }
+    if (toast) {
+      clearTimeout(toastTimer);
+      toast.className = "answer-toast " + (isCorrect ? "toast-safe" : "toast-wrong");
+      toast.textContent = text;
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+  }
+
+  function spawnFloatingLoss(amount) {
+    const walletLeft = document.querySelector(".wallet-left");
+    if (!walletLeft) return;
+    const el = document.createElement("span");
+    el.className = "floating-loss";
+    el.textContent = `-${fmtExact(amount)}`;
+    walletLeft.appendChild(el);
+    setTimeout(() => el.remove(), 1150);
+  }
+
+  function spawnConfetti(anchorEl) {
+    const fx = document.getElementById("fx-layer");
+    if (!fx) return;
+    const rect = anchorEl ? anchorEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 3, width: 0, height: 0 };
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const colors = ["#5b6ee1", "#34a873", "#f0a44b", "#7dd3fc", "#a78bfa", "#f472b6"];
+    for (let i = 0; i < 24; i++) {
+      const dot = document.createElement("span");
+      dot.className = "confetti-dot";
+      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+      const dist = 60 + Math.random() * 110;
+      dot.style.left = cx + "px";
+      dot.style.top = cy + "px";
+      dot.style.background = colors[i % colors.length];
+      dot.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+      dot.style.setProperty("--dy", `${Math.sin(angle) * dist - 20}px`);
+      dot.style.setProperty("--rot", `${(Math.random() - 0.5) * 420}deg`);
+      dot.style.setProperty("--dur", `${650 + Math.random() * 350}ms`);
+      fx.appendChild(dot);
+      setTimeout(() => dot.remove(), 1100);
+    }
+  }
+
+  function updateHud(lossAmount, state) {
+    elProgress.textContent = `${Math.min(currentIdx + 1, activeQuestions.length)} / ${activeQuestions.length}`;
+    elStreak.textContent = `${streak} 🔥`;
+    const pct = Math.max(0, (walletBalance / startBalance) * 100);
+    elBarFill.style.width = pct + "%";
+    elBarFill.classList.toggle("low", pct <= 45);
+
+    elHud.classList.remove("hud-danger", "hud-safe", "nudge");
+    void elHud.offsetWidth; // restart animation cleanly
+    if (state === "danger") {
+      elHud.classList.add("hud-danger", "nudge");
+      elDelta.textContent = `-${fmtExact(lossAmount)}`;
+      elDelta.classList.remove("hidden", "pop");
+      void elDelta.offsetWidth;
+      elDelta.classList.add("pop");
+      elStatus.textContent = walletBalance <= 0 ? "WALLET WIPED" : "DRAINED";
+      elStatus.className = "status-pill status-rekt";
+    } else if (state === "safe") {
+      elHud.classList.add("hud-safe");
+      elDelta.classList.add("hidden");
+      elStatus.textContent = "PROTECTED";
+      elStatus.className = "status-pill status-safe";
+    } else {
+      elBalance.textContent = fmtExact(walletBalance);
+      elDelta.classList.add("hidden");
+      elStatus.textContent = "PROTECTED";
+      elStatus.className = "status-pill status-safe";
+    }
+  }
+
+  function shuffleArray(list) {
+    const arr = [...list];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  let bankruptTimer = null;
+
+  function getStakeForQuestion() {
+    // 5 full mistakes = $0 wallet wipe (forced game over)
+    return Math.round(startBalance / Math.min(activeQuestions.length, 5));
+  }
+
+  function renderQuestion() {
+    clearTimeout(bankruptTimer);
+    answered = false;
+    const q = activeQuestions[currentIdx];
+    const stake = getStakeForQuestion();
+
+    elOutcomePanel.classList.add("hidden");
+    elScenarioCard.classList.remove("hidden");
+
+    const diffEl = document.getElementById("q-difficulty");
+    diffEl.textContent = q.difficulty.toUpperCase();
+    diffEl.className = `badge badge-${q.difficulty}`;
+
+    document.getElementById("q-category").textContent = q.reason_title;
+    document.getElementById("q-stake").textContent = `At Risk: ${fmtExact(stake)}`;
+    document.getElementById("q-title").textContent = q.scenario_title;
+    document.getElementById("q-prompt").textContent = q.scenario_prompt;
+
+    const optsEl = document.getElementById("q-options");
+    optsEl.innerHTML = "";
+
+    const letters = ["A", "B", "C", "D", "E"];
+    const renderedOptions = shuffleArray(q.options);
+
+    renderedOptions.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      const displayLetter = letters[idx] || opt.id;
+      btn.innerHTML = `<span class="option-letter">${esc(displayLetter)}</span><span class="option-text">${esc(opt.text)}</span>`;
+      btn.addEventListener("click", () => handleAnswer(q, opt, btn, stake, renderedOptions));
+      optsEl.appendChild(btn);
+    });
+
+    elProgress.textContent = `${currentIdx + 1} / ${activeQuestions.length}`;
+  }
+
+  function handleAnswer(q, opt, clickedBtn, stake, renderedOptions) {
+    if (answered) return;
+    answered = true;
+
+    const allBtns = document.querySelectorAll("#q-options .option-btn");
+    allBtns.forEach((b, idx) => {
+      b.disabled = true;
+      if (renderedOptions[idx].is_correct) {
+        b.classList.add("opt-correct");
+        const letter = b.querySelector(".option-letter");
+        if (letter) letter.textContent = "✓";
+        const tag = document.createElement("span");
+        tag.className = "option-tag option-tag-safe";
+        tag.textContent = opt.is_correct ? "✓ RIGHT CHOICE" : "✓ SAFE OPTION";
+        b.appendChild(tag);
+      }
+    });
+
+    const outcomePanel = elOutcomePanel;
+    const txReceipt = document.getElementById("tx-receipt");
+    const cSteps = document.getElementById("consequence-steps");
+
+    if (opt.is_correct) {
+      correctCount++;
+      streak++;
+      if (streak > bestStreak) bestStreak = streak;
+      updateHud(0, "safe");
+      spawnConfetti(clickedBtn);
+      showAnswerFeedback(true, `✓ Safe Choice! Wallet Protected (${streak}🔥 streak)`);
+
+      outcomePanel.className = "card outcome-panel outcome-safe";
+      document.getElementById("outcome-icon").textContent = "🛡️";
+      document.getElementById("outcome-kicker").textContent = "SMART MOVE: WALLET PROTECTED";
+      txReceipt.classList.add("hidden");
+      cSteps.classList.add("hidden");
+    } else {
+      clickedBtn.classList.add("opt-wrong");
+      const wrongLetter = clickedBtn.querySelector(".option-letter");
+      if (wrongLetter) wrongLetter.textContent = "✕";
+      streak = 0;
+      missedQuestions.push(q);
+
+      const lossPct = (opt.simulated_loss_percent || 100) / 100;
+      const lossAmt = Math.min(walletBalance, Math.round(stake * lossPct));
+      const prevBal = walletBalance;
+      walletBalance = Math.max(0, walletBalance - lossAmt);
+      totalLost += lossAmt;
+
+      const wrongTag = document.createElement("span");
+      wrongTag.className = "option-tag option-tag-wrong";
+      wrongTag.textContent = `✕ WRONG • -${fmtExact(lossAmt)}`;
+      clickedBtn.appendChild(wrongTag);
+
+      animateBalance(prevBal, walletBalance);
+      spawnFloatingLoss(lossAmt);
+      updateHud(lossAmt, "danger");
+      showAnswerFeedback(false, `✕ Wrong Choice - You Lost ${fmtExact(lossAmt)}!`);
+
+      outcomePanel.className = "card outcome-panel outcome-danger";
+      document.getElementById("outcome-icon").textContent = "⚠️";
+      document.getElementById("outcome-kicker").textContent = "OH NO: HERE IS WHAT HAPPENS NEXT";
+      txReceipt.classList.remove("hidden");
+      cSteps.classList.remove("hidden");
+      document.getElementById("c-step-1").textContent = "You took the risky action (" + q.reason_title + ")";
+      document.getElementById("c-step-2").textContent = "Automated attacker / trap triggers immediately";
+      document.getElementById("c-step-3").textContent = `-${fmtExact(lossAmt)} lost permanently on-chain`;
+      document.getElementById("tx-lost-amount").textContent = `-${fmtExact(lossAmt)} (${opt.simulated_loss_percent || 100}% of stake)`;
+    }
+
+    document.getElementById("outcome-title").textContent = opt.consequence_title;
+    document.getElementById("outcome-explanation").textContent = opt.what_happens_to_you;
+    document.getElementById("outcome-lesson").textContent = q.lesson_takeaway;
+
+    // Real-world proof
+    const stats = q.real_world_stats || {};
+    const incCount = stats.documented_incidents_in_dataset || 0;
+    const usdLoss = stats.documented_loss_usd || 0;
+    document.getElementById("proof-stats").textContent =
+      incCount > 0
+        ? `${incCount.toLocaleString()} incidents${usdLoss > 0 ? " • " + fmtMoney(usdLoss) + " lost" : ""}`
+        : "Common individual user mistake";
+
+    const exEl = document.getElementById("proof-examples");
+    exEl.innerHTML = "";
+    const examples = stats.real_examples || [];
+    if (examples.length === 0) {
+      exEl.innerHTML = `<div class="proof-item"><div class="proof-desc">Individual wallet/transfer mistakes happen daily across exchanges and self-custody wallets and are rarely reported in public protocol hack trackers, making prevention essential.</div></div>`;
+    } else {
+      examples.forEach((ex) => {
+        const div = document.createElement("div");
+        div.className = "proof-item";
+        div.innerHTML = `
+          <div class="proof-item-top">
+            <span>${esc(ex.incident_name)} ${ex.date ? "(" + esc(ex.date) + ")" : ""}</span>
+            ${ex.amount_lost_usd ? `<span class="proof-loss">-${fmtMoney(ex.amount_lost_usd)}</span>` : ""}
+          </div>
+          <div class="proof-desc">${esc(ex.why_money_was_lost || ex.description)}</div>
+        `;
+        exEl.appendChild(div);
+      });
+    }
+
+    const nextBtn = document.getElementById("btn-next-question");
+    if (walletBalance <= 0) {
+      nextBtn.className = "btn btn-danger btn-lg";
+      nextBtn.textContent = "💀 Wallet Wiped ($0): Viewing Results...";
+      showAnswerFeedback(false, "💀 Wallet Hit $0! Game Over - Showing Final Results...");
+      clearTimeout(bankruptTimer);
+      bankruptTimer = setTimeout(() => {
+        showResults();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 2400);
+    } else {
+      nextBtn.className = "btn btn-primary btn-lg";
+      nextBtn.textContent =
+        currentIdx + 1 < activeQuestions.length ? "Next Scenario →" : "See Final Survival Report →";
+    }
+
+    outcomePanel.classList.remove("hidden");
+    outcomePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function showResults() {
+    clearTimeout(bankruptTimer);
+    elArena.classList.add("hidden");
+    elResults.classList.remove("hidden");
+
+    const wipedOut = walletBalance <= 0;
+    const pct = Math.round((correctCount / activeQuestions.length) * 100);
+    const kickerEl = document.querySelector(".result-kicker");
+    let rank = "Totally Rekt";
+    let emoji = "💀";
+    let summary = "Scammers drained your simulated wallet, thankfully this was practice! Review the traps below and retry until you hit 100%.";
+
+    if (wipedOut) {
+      if (kickerEl) kickerEl.textContent = "GAME OVER: WALLET WIPED TO $0";
+      rank = "Bankrupt - Wiped to $0";
+      emoji = "💀";
+      summary = `Your entire simulated ${fmtExact(startBalance)} wallet hit $0 after ${missedQuestions.length} costly mistakes, forcing an immediate Game Over, just like real crypto when your balance is drained. Review the traps that caught you and try again!`;
+    } else {
+      if (kickerEl) kickerEl.textContent = "SIMULATION COMPLETE";
+      if (pct === 100) {
+        rank = "Hardware Wallet Legend";
+        emoji = "🏆";
+        summary = "Flawless survival! You spotted every single phishing trap, drainer, honeypot, and custody risk without losing a cent.";
+      } else if (pct >= 80) {
+        rank = "Crypto Security Pro";
+        emoji = "🛡️";
+        summary = "Strong instincts! You dodged almost every trap. Patch the few blind spots below and you'll be rock solid.";
+      } else if (pct >= 55) {
+        rank = "Cautious Newbie";
+        emoji = "⚠️";
+        summary = "You survived some traps, but a few realistic scams still cost you money. Review what caught you before using real funds.";
+      }
+    }
+
+    document.getElementById("result-badge-icon").textContent = emoji;
+    document.getElementById("result-rank").textContent = rank;
+    document.getElementById("result-summary").textContent = summary;
+    document.getElementById("res-wallet").textContent = fmtExact(walletBalance);
+    document.getElementById("res-score").textContent = `${correctCount} / ${activeQuestions.length} (${pct}%)`;
+    document.getElementById("res-lost").textContent = `-${fmtExact(totalLost)}`;
+    document.getElementById("res-streak").textContent = `${bestStreak} 🔥`;
+
+    const missedSec = document.getElementById("missed-section");
+    const missedList = document.getElementById("missed-list");
+    const retryMissedBtn = document.getElementById("btn-retry-missed");
+
+    if (missedQuestions.length > 0) {
+      missedSec.classList.remove("hidden");
+      retryMissedBtn.classList.remove("hidden");
+      missedList.innerHTML = missedQuestions
+        .map(
+          (m) => `
+          <div class="missed-item">
+            <div class="missed-item-title">❌ ${esc(m.scenario_title)} (${esc(m.reason_title)})</div>
+            <div class="missed-item-rule">✅ ${esc(m.lesson_takeaway)}</div>
+          </div>`
+        )
+        .join("");
+    } else {
+      missedSec.classList.add("hidden");
+      retryMissedBtn.classList.add("hidden");
+    }
+  }
+
+  document.getElementById("btn-start-quiz").addEventListener("click", () => startQuiz(null, "newbie"));
+  document.getElementById("btn-start-pro").addEventListener("click", () => startQuiz(null, "pro"));
+  document.getElementById("btn-next-question").addEventListener("click", () => {
+    clearTimeout(bankruptTimer);
+    if (walletBalance <= 0) {
+      showResults();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    currentIdx++;
+    if (currentIdx < activeQuestions.length) {
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      showResults();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+  document.getElementById("btn-retry-missed").addEventListener("click", () => startQuiz(missedQuestions, currentGameType));
+  document.getElementById("btn-restart-all").addEventListener("click", () => {
+    elResults.classList.add("hidden");
+    elStart.classList.remove("hidden");
+    if (currentGameType === "pro") switchTab("pro");
+  });
+  document.getElementById("btn-go-reasons").addEventListener("click", () => switchTab("reasons"));
+
+  // ==================== TAB 2: 16 LOSS REASONS ====================
+  function renderReasons() {
+    const grid = document.getElementById("reasons-grid");
+    grid.innerHTML = DATA.taxonomy
+      .map((t) => {
+        const donts = (t.what_not_to_do || []).map((x) => `<li>${esc(x)}</li>`).join("");
+        const dos = (t.what_to_do_instead || []).map((x) => `<li>${esc(x)}</li>`).join("");
+        return `
+          <article class="reason-card">
+            <div class="reason-top">
+              <div class="reason-title">${esc(t.title)}</div>
+              <span class="badge badge-${t.severity === "Critical" ? "advanced" : t.severity === "High" ? "intermediate" : "beginner"}">${esc(t.severity)}</span>
+            </div>
+            <div class="reason-stats">
+              <span class="stat-chip">${t.incident_count.toLocaleString()} incidents</span>
+              ${t.total_documented_loss_usd > 0 ? `<span class="stat-chip-usd">${fmtMoney(t.total_documented_loss_usd)} lost</span>` : ""}
+            </div>
+            <p class="reason-summary">${esc(t.short_summary)}</p>
+            <div class="reason-block reason-dont">
+              <strong>❌ WHAT NOT TO DO</strong>
+              <ul>${donts}</ul>
+            </div>
+            <div class="reason-block reason-do">
+              <strong>✅ WHAT TO DO INSTEAD</strong>
+              <ul>${dos}</ul>
+            </div>
+            <div class="reason-block reason-conseq">
+              <strong>💀 WHAT HAPPENS IF YOU DO IT</strong>
+              <div>${esc(t.what_happens_if_wrong)}</div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  // ==================== TAB 3: REAL HACKS EXPLORER ====================
+  const reasonSelect = document.getElementById("explorer-reason-filter");
+  const sourceSelect = document.getElementById("explorer-source-filter");
+  const searchInput = document.getElementById("explorer-search");
+
+  DATA.taxonomy.forEach((t) => {
+    const opt = document.createElement("option");
+    opt.value = t.id;
+    opt.textContent = `${t.title} (${t.incident_count.toLocaleString()})`;
+    reasonSelect.appendChild(opt);
+  });
+
+  function renderExplorer() {
+    const q = searchInput.value.trim().toLowerCase();
+    const rFilter = reasonSelect.value;
+    const sFilter = sourceSelect.value;
+
+    const filtered = DATA.explorer.filter((item) => {
+      if (rFilter !== "all" && item.reason_category !== rFilter) return false;
+      if (sFilter !== "all" && item.source !== sFilter) return false;
+      if (q) {
+        const hay = `${item.name} ${item.chain} ${item.reason_title} ${item.why} ${item.description}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    document.getElementById("explorer-count").textContent =
+      `Showing ${Math.min(filtered.length, 60)} of ${filtered.length} matching records (from 280 highlighted / 18,773 total collected)`;
+
+    const listEl = document.getElementById("explorer-list");
+    listEl.innerHTML = filtered
+      .slice(0, 60)
+      .map(
+        (item) => `
+        <div class="incident-row">
+          <div class="incident-top">
+            <span class="incident-name">${esc(item.name)} ${item.date ? `<span style="color:var(--text-muted);font-weight:500;font-size:0.84rem">• ${esc(item.date)}</span>` : ""}</span>
+            <span class="incident-amount">${item.amount_usd ? "-" + fmtMoney(item.amount_usd) : "Individual Scam"}</span>
+          </div>
+          <div class="incident-tags">
+            <span class="badge badge-cat">${esc(item.reason_title)}</span>
+            <span class="badge badge-beginner">${esc(item.chain || "Multi-chain")}</span>
+            <span class="badge badge-intermediate">${esc(item.target_type)}</span>
+          </div>
+          <div class="incident-why"><strong>Why money was lost:</strong> ${esc(item.why)}</div>
+          ${item.description ? `<div class="incident-desc">${esc(item.description)}</div>` : ""}
+        </div>`
+      )
+      .join("");
+  }
+
+  searchInput.addEventListener("input", renderExplorer);
+  reasonSelect.addEventListener("change", renderExplorer);
+  sourceSelect.addEventListener("change", renderExplorer);
+
+  // Initial render
+  renderReasons();
+  renderExplorer();
+})();

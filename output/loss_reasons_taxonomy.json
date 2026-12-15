@@ -1,0 +1,888 @@
+[
+  {
+    "title": "Fake Wallet & Seed Phrase Phishing",
+    "target_audience": "Individual User",
+    "severity": "Critical",
+    "short_summary": "Scammers create lookalike wallet websites (fake MetaMask, MyEtherWallet, Ledger, Trust Wallet) and trick users into typing their 12- or 24-word recovery seed phrase.",
+    "what_not_to_do": [
+      "Never type your 12- or 24-word seed phrase into any website, form, or popup.",
+      "Never click sponsored Google ads to download or open a crypto wallet.",
+      "Never enter your seed phrase to 'verify', 'sync', 'rectify', or 'unlock' your wallet."
+    ],
+    "what_to_do_instead": [
+      "Bookmark official wallet URLs and double-check every character of the domain.",
+      "Only ever enter a seed phrase directly into a genuine hardware wallet or official wallet app during device recovery.",
+      "Use a hardware wallet so private keys never touch your browser."
+    ],
+    "what_happens_if_wrong": "The moment you submit your seed phrase on the fake site, an automated sweeper bot imports your wallet and drains 100% of your ETH, tokens, and NFTs within seconds. Even worse, the bot stays attached to that wallet forever, any future funds sent there are stolen automatically.",
+    "id": "fake_wallet_phishing",
+    "incident_count": 11253,
+    "total_documented_loss_usd": 2504783000.0,
+    "notable_real_examples": [
+      {
+        "incident_name": "Bybit",
+        "date": "2025-02-21",
+        "amount_lost_usd": 1400000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Social Engineering - Signer Phishing",
+        "description": "On February 21, 2025, Lazarus Group phished Bybit's DevOps engineer and spoofed the Safe UI to trick signers into blind-signing a masked transaction that deployed a rogue hot-wallet policy. This drained approximately $1.4-1.5 billion in ETH and assets."
+      },
+      {
+        "incident_name": "FTX",
+        "date": "2022-11-12",
+        "amount_lost_usd": 450000000.0,
+        "chain": "Ethereum, Solana",
+        "why_money_was_lost": "Social Engineering - Phishing",
+        "description": "On November 11-12, 2022, a SIM-swapping gang stole approximately $450M in crypto from FTX by walking into AT&T stores with fake IDs, hijacking employee phone accounts, intercepting 2FA codes sent to FTX users, and draining their wallets during the company's bankruptcy."
+      },
+      {
+        "incident_name": "DMM Bitcoin",
+        "date": "2024-05-31",
+        "amount_lost_usd": 305000000.0,
+        "chain": "Bitcoin",
+        "why_money_was_lost": "Social Engineering - Phishing",
+        "description": "On May 31, 2024, DMM Bitcoin lost 48 billion yen ($305M) in bitcoin when North Korean Lazarus Group attackers compromised an employee, intercepted legitimate transactions, and drained the hot wallet. The exchange ultimately shut down and transferred to SBI VC Trade."
+      },
+      {
+        "incident_name": "WazirX: India",
+        "date": "2024-07-18",
+        "amount_lost_usd": 234900000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Social Engineering - Signer Phishing",
+        "description": "WazirX Indian exchange was hacked on July 18, 2024, losing $234.9M in 190+ tokens from a Liminal-custodied multisig wallet. Attackers created a fake WazirX account, accessed the hot wallet, then exploited the smart contract controlling the multisig to gain full control without the original keys."
+      },
+      {
+        "incident_name": "Ooki",
+        "date": "2021-11-05",
+        "amount_lost_usd": 55000000.0,
+        "chain": "Polygon, BSC",
+        "why_money_was_lost": "Social Engineering - Phishing",
+        "description": "On November 5, 2021 an unknown hacker sent a phishing email containing a Word document with embedded malware to a bZx protocol developer. The developer executed the malware, allowing the attacker to exfiltrate the private key used to drain $55 million across Polygon and BSC networks."
+      }
+    ]
+  },
+  {
+    "title": "Fake Giveaways & 'Send 1, Get 2' Scams",
+    "target_audience": "Individual User",
+    "severity": "Critical",
+    "short_summary": "Scammers impersonate celebrities, founders, or exchanges promising to double any crypto you send ('send 0.5 ETH, receive 1 ETH back') or offering fake trust-trading profits.",
+    "what_not_to_do": [
+      "Never send crypto to an unknown address expecting more crypto back.",
+      "Never trust livestreams on YouTube/X claiming Vitalik, Elon Musk, or an exchange is running a 2x giveaway."
+    ],
+    "what_to_do_instead": [
+      "Remember the golden rule: legitimate giveaways NEVER ask you to send crypto first.",
+      "Verify promotions only through official verified websites and announcement channels."
+    ],
+    "what_happens_if_wrong": "Your transaction is confirmed permanently on the blockchain and goes straight into the scammer's wallet. Nothing is ever sent back, and because crypto transactions are irreversible, no bank or exchange can refund your money.",
+    "id": "trust_trading_giveaway",
+    "incident_count": 3446,
+    "total_documented_loss_usd": 0,
+    "notable_real_examples": [
+      {
+        "incident_name": "ethereum-giveaway.org",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Scamming targeting Giveaway: Fake Giveway site asking to pay miner fees",
+        "description": "Fake Giveway site asking to pay miner fees"
+      },
+      {
+        "incident_name": "cryptoexploite.com",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Scamming targeting Giveaway: Fake giveaway, asks you for a deposit for gas funds",
+        "description": "Fake giveaway, asks you for a deposit for gas funds"
+      },
+      {
+        "incident_name": "ethexploit.org",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Scamming targeting Giveaway: Fake ETh doubler",
+        "description": "Fake ETh doubler"
+      },
+      {
+        "incident_name": "metamaskgiveaway.xyz",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Phishing targeting MetaMask: Fake giveaway phishing for seed phrases",
+        "description": "Fake giveaway phishing for seed phrases"
+      },
+      {
+        "incident_name": "address-transfer-confirmation.droppages.com",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Scamming targeting Twitter: Fake ETH giveaway by a SatoshiLite Twitter imposter (twitter id: 960570782152888320)",
+        "description": "Fake ETH giveaway by a SatoshiLite Twitter imposter (twitter id: 960570782152888320)"
+      }
+    ]
+  },
+  {
+    "title": "Fake Airdrops & Malicious Wallet Approvals (Drainers)",
+    "target_audience": "Individual User",
+    "severity": "Critical",
+    "short_summary": "Scam websites promise free airdrops or NFT mints, then prompt you to sign a malicious 'Approve', 'setApprovalForAll', or 'Permit' signature that lets a drainer contract empty your wallet.",
+    "what_not_to_do": [
+      "Never connect your main wallet to random 'Claim Free Airdrop' links from X replies, Discord, or unknown tokens in your wallet.",
+      "Never blind-sign a wallet popup you don't understand (especially Permit, setApprovalForAll, or unlimited token approvals)."
+    ],
+    "what_to_do_instead": [
+      "Use a wallet transaction simulator (like Rabby, Pocket Universe, or Blowfish) to preview what leaves your wallet before signing.",
+      "Keep long-term holdings in a cold wallet that never connects to DeFi/mint sites; use a separate burner wallet for airdrops.",
+      "Regularly revoke old token approvals using revoke.cash."
+    ],
+    "what_happens_if_wrong": "Signing the malicious approval gives the attacker's smart contract legal permission on-chain to transfer all your approved tokens and NFTs out of your wallet, without needing your seed phrase or another confirmation.",
+    "id": "fake_airdrop_drainer",
+    "incident_count": 1673,
+    "total_documented_loss_usd": 18142000.0,
+    "notable_real_examples": [
+      {
+        "incident_name": "Seneca",
+        "date": "2024-02-28",
+        "amount_lost_usd": 6400000.0,
+        "chain": "Ethereum, Arbitrum",
+        "why_money_was_lost": "Access Control - Token Approval Abuse",
+        "description": "Seneca Protocol's Chamber contract was exploited on February 28, 2024 via improper token approval handling that allowed unauthorized transfers of ~1,900 ETH and 50,000 senUSD. The attacker later returned 80% of funds after being offered a 20% bounty."
+      },
+      {
+        "incident_name": "Aperture LM",
+        "date": "2026-01-25",
+        "amount_lost_usd": 3670000.0,
+        "chain": "Ethereum, Base, BSC",
+        "why_money_was_lost": "Access Control - Token Approval Abuse",
+        "description": "On January 25, 2026, Aperture Finance V3/V4 contracts across Ethereum, Base, and Arbitrum were exploited for $3.67M via arbitrary external call vulnerability. Insufficient validation allowed attackers to abuse existing ERC-20 and ERC-721 approvals and drain assets without key compromise."
+      },
+      {
+        "incident_name": "Limit Break Payment Processor",
+        "date": "2026-09-24",
+        "amount_lost_usd": 1800000.0,
+        "chain": "Ethereum, ApeChain, Polygon, Base",
+        "why_money_was_lost": "Access Control - Token Approval Abuse",
+        "description": "A vulnerability in Limit Break’s Payment Processor allowed an attacker to abuse users’ existing token and NFT approvals to transfer assets without a legitimate marketplace purchase. Payment Processor V2 on Ethereum was exploited first, and V3 contained the same vulnerability. Limit Break paused V3 where possible, while whitehats transferred vulnera"
+      },
+      {
+        "incident_name": "Ekubo",
+        "date": "2026-05-05",
+        "amount_lost_usd": 1400000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Access Control - Token Approval Abuse",
+        "description": "On May 5, 2026, Ekubo's EVM swap router contracts were exploited when attackers discovered the contracts failed to verify whether the payer had authorized transactions. Attackers stole 17 wBTC ($1.4 million) and laundered funds via Tornado Cash."
+      },
+      {
+        "incident_name": "MetaPoint",
+        "date": "2023-04-12",
+        "amount_lost_usd": 820000.0,
+        "chain": "BSC",
+        "why_money_was_lost": "Access Control - Token Approval Abuse",
+        "description": "MetaPoint was exploited through a public approval function that allowed attackers to transfer all user assets. The attacker created bulk contracts to invoke the unrestricted approve function and drain maximum token amounts from user deposits."
+      }
+    ]
+  },
+  {
+    "title": "Smart Contract Bugs & DeFi Protocol Exploits",
+    "target_audience": "DeFi User",
+    "severity": "High",
+    "short_summary": "Bugs in a DeFi protocol's code (reentrancy, flawed math, broken access control, input validation errors) allow hackers to drain pooled user funds from the smart contract.",
+    "what_not_to_do": [
+      "Never put all your crypto into a single DeFi protocol, especially a brand-new or unaudited fork.",
+      "Never assume 'audited' means 100% unhackable."
+    ],
+    "what_to_do_instead": [
+      "Diversify across battle-tested protocols with long track records, multiple audits, and active bug bounties.",
+      "Only deposit into DeFi what you can afford to lose to smart contract risk."
+    ],
+    "what_happens_if_wrong": "An attacker exploits a bug in the protocol's smart contract and drains the liquidity pool in a single transaction. Even though your own wallet wasn't hacked, the funds you deposited into that protocol are gone.",
+    "id": "smart_contract_exploit",
+    "incident_count": 819,
+    "total_documented_loss_usd": 2959984899.58,
+    "notable_real_examples": [
+      {
+        "incident_name": "Cetus CLMM",
+        "date": "2025-05-22",
+        "amount_lost_usd": 223000000.0,
+        "chain": "Sui",
+        "why_money_was_lost": "Token & Share Accounting - Arithmetic Error",
+        "description": "Cetus CLMM on Sui suffered a math error in its checked_shlw function where an incorrect overflow threshold (0xffffffffffffffff << 192 instead of 1 << 192) allowed attackers to craft positions with phantom liquidity. Using flashloans to manipulate prices and create tight tick ranges, attackers minted enormous liquidity while depositing minimal real "
+      },
+      {
+        "incident_name": "Euler V1",
+        "date": "2023-03-13",
+        "amount_lost_usd": 197000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Token & Share Accounting - Donation Attack",
+        "description": "On March 13, 2023, Euler Finance was exploited via flash loan attack on the donateToReserves function. The attacker stole ~$197M in DAI, USDC, stETH, and WBTC via account balance inflation without actual collateral. The hacker returned funds within weeks; recovery completed by early April."
+      },
+      {
+        "incident_name": "Parity Multisig",
+        "date": "2017-11-09",
+        "amount_lost_usd": 150000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Access Control - Uninitialized Proxy",
+        "description": "On November 8, 2017, a user called 'devops199' accidentally exploited a vulnerability in Parity's multi-sig wallet library contract by calling initWallet then kill(), permanently disabling over 500 multi-sig wallets containing approximately 500,000 ETH. The library lacked protection against reinitialization and destruction by non-owners."
+      },
+      {
+        "incident_name": "Compound V2",
+        "date": "2021-09-29",
+        "amount_lost_usd": 147000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Token & Share Accounting - Arithmetic Error",
+        "description": "Compound V2's Comptroller had a conditional logic bug when Proposal 62 activated on September 29-30, 2021. An off-by-one error (> instead of >=) in the COMP distribution calculation allowed users to claim far more tokens than intended."
+      },
+      {
+        "incident_name": "Balancer V2",
+        "date": "2025-11-03",
+        "amount_lost_usd": 128000000.0,
+        "chain": "Ethereum, Arbitrum, Base, Polygon, Sonic, Optimism",
+        "why_money_was_lost": "Token & Share Accounting - Rounding Error",
+        "description": "On November 3, 2025, Balancer V2's Composable Stable Pools were exploited for $128M via a rounding-down flaw in batchSwap invariant calculation. Minuscule discrepancies in each transaction compounded across rapid successive swaps, gradually deflating pool reserves across chains."
+      }
+    ]
+  },
+  {
+    "title": "Fake Exchanges, Pig Butchering & Guaranteed-Return Scams",
+    "target_audience": "Individual User",
+    "severity": "Critical",
+    "short_summary": "Fraudulent trading platforms, fake ICOs, and 'pig butchering' romance/mentor scams show fake profits on a rigged dashboard, then lock withdrawals and demand 'taxes' or 'fees'.",
+    "what_not_to_do": [
+      "Never deposit funds onto an unfamiliar exchange recommended by a stranger from WhatsApp, Telegram, or a dating app.",
+      "Never pay 'withdrawal taxes', 'unlock fees', or 'verification deposits' to release frozen profits.",
+      "Never trust guaranteed high daily/weekly returns."
+    ],
+    "what_to_do_instead": [
+      "Stick to well-known, regulated exchanges with verifiable liquidity and public track records.",
+      "Test withdrawing a small amount before ever depositing larger funds.",
+      "Search the platform name + 'scam' and check official regulator warning lists."
+    ],
+    "what_happens_if_wrong": "The profits shown on screen are completely fake numbers edited by scammers. When you try to withdraw, your account is frozen and they demand 15-30% 'tax' deposits, stealing both your original deposit and any extra fees you pay.",
+    "id": "fake_exchange_investment",
+    "incident_count": 689,
+    "total_documented_loss_usd": 0,
+    "notable_real_examples": [
+      {
+        "incident_name": "my-etherwallet.ch",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Phishing targeting MyEtherWallet: Same as .ac - Can be reported to Cloudflare: https://www.cloudflare.com/abuse/form",
+        "description": "Same as .ac - Can be reported to Cloudflare: https://www.cloudflare.com/abuse/form"
+      },
+      {
+        "incident_name": "district-0x.io",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Phishing targeting District0x: fake ICO site w/ fake address.",
+        "description": "fake ICO site w/ fake address."
+      },
+      {
+        "incident_name": "district0x.net",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Phishing targeting District0x: fake ICO site w/ fake address. Mirrored from district0x.io/ by HTTrack",
+        "description": "fake ICO site w/ fake address. Mirrored from district0x.io/ by HTTrack"
+      },
+      {
+        "incident_name": "software-lodgix.com",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Phishing targeting Lodgix: fake ico site",
+        "description": "fake ico site"
+      },
+      {
+        "incident_name": "ether-api.com",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Phishing targeting MyEtherWallet: cloudflare error page. api for phishing my-etherwallet .com",
+        "description": "cloudflare error page. api for phishing my-etherwallet .com"
+      }
+    ]
+  },
+  {
+    "title": "Flash Loan & Oracle Price Manipulation",
+    "target_audience": "DeFi User",
+    "severity": "High",
+    "short_summary": "Hackers use massive uncollateralized flash loans to distort thin token prices on a DEX, tricking poorly designed lending/vault protocols into letting them borrow or withdraw far more than they deposited.",
+    "what_not_to_do": [
+      "Never deposit large funds into obscure lending protocols or yield vaults that use low-liquidity tokens as collateral."
+    ],
+    "what_to_do_instead": [
+      "Prefer established DeFi lending platforms that use decentralized, manipulation-resistant price oracles (like Chainlink) and strict collateral caps."
+    ],
+    "what_happens_if_wrong": "In a single 12-second block, an attacker manipulates a token's price, drains all real collateral (ETH/USDC) out of the lending pool, and leaves depositors stuck with bad debt they cannot withdraw.",
+    "id": "oracle_price_manipulation",
+    "incident_count": 165,
+    "total_documented_loss_usd": 900293342.0,
+    "notable_real_examples": [
+      {
+        "incident_name": "CREAM Lending",
+        "date": "2021-10-27",
+        "amount_lost_usd": 130000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Oracle Manipulation - Spot Price Manipulation",
+        "description": "On October 27, 2021, CREAM Finance was exploited for $130 million via flashloan-enabled oracle manipulation. Attacker used flashloans from MakerDAO and Aave to manipulate yUSD price, then minted unbacked yUSD and crYUSD by exploiting vault accounting and composability across Curve and Aave."
+      },
+      {
+        "incident_name": "Mango Markets V3",
+        "date": "2022-10-11",
+        "amount_lost_usd": 115000000.0,
+        "chain": "Solana",
+        "why_money_was_lost": "Oracle Manipulation - Spot Price Manipulation",
+        "description": "Attacker used $5M initial capital to take a MANGO-PERP position and pumped spot price via large purchases on another account, creating artificial collateral worth $423M to borrow $110-116M. Protocol relied on liquidity-sensitive price feeds vulnerable to large single-account manipulation."
+      },
+      {
+        "incident_name": "Venus Protocol",
+        "date": "2021-05-18",
+        "amount_lost_usd": 100000000.0,
+        "chain": "BSC",
+        "why_money_was_lost": "Oracle Manipulation - Spot Price Manipulation",
+        "description": "An attacker manipulated XVS spot price via low liquidity on centralized exchanges, driving it from $70 to $143 and back to $76. Using inflated XVS collateral, they borrowed 2,000 BTC and 5,700 ETH. Liquidations cascaded as borrowers defaulted, and Venus absorbed 100M+ USD in bad debt."
+      },
+      {
+        "incident_name": "Bunny",
+        "date": "2021-05-19",
+        "amount_lost_usd": 45000000.0,
+        "chain": "BSC",
+        "why_money_was_lost": "Oracle Manipulation - Spot Price Manipulation",
+        "description": "On May 19, 2021, PancakeBunny was exploited via flashloan-enabled oracle manipulation. Attacker manipulated USDT/BNB and BUNNY/BNB exchange rates to mint 7M BUNNY and steal 114,631 WBNB (~$45M), crashing BUNNY price."
+      },
+      {
+        "incident_name": "Vee Finance",
+        "date": "2021-09-21",
+        "amount_lost_usd": 34000000.0,
+        "chain": "Avalanche",
+        "why_money_was_lost": "Oracle Manipulation - Spot Price Manipulation",
+        "description": "Vee Finance on Avalanche was exploited on September 21, 2021 for ~$34-35M ($9M BTC + $26.2M ETH). The attacker manipulated Pangolin DEX prices by creating fake trading pairs and executing manipulative trades to distort prices that Vee Finance used as its single oracle source."
+      }
+    ]
+  },
+  {
+    "title": "Cross-Chain Bridge Hacks",
+    "target_audience": "DeFi User",
+    "severity": "High",
+    "short_summary": "Cross-chain bridges hold huge locked treasuries to mint wrapped assets on another chain, making them prime targets for forged proofs, validator key leaks, and massive exploits.",
+    "what_not_to_do": [
+      "Never hold large amounts of obscure bridged/wrapped tokens long-term when native assets are available.",
+      "Never use sketchy, unaudited third-party bridges just to save $1 in fees."
+    ],
+    "what_to_do_instead": [
+      "Use official canonical bridges or battle-tested liquidity bridges, and hold native assets whenever possible."
+    ],
+    "what_happens_if_wrong": "If the bridge backing your wrapped tokens is drained, the wrapped tokens you hold on the destination chain lose their 1:1 backing and can crash to near zero overnight.",
+    "id": "bridge_cross_chain_hack",
+    "incident_count": 137,
+    "total_documented_loss_usd": 3746169519.55,
+    "notable_real_examples": [
+      {
+        "incident_name": "Ronin Bridge",
+        "date": "2022-03-23",
+        "amount_lost_usd": 624000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Key Compromise - Validator Key Compromised",
+        "description": "On March 23, 2022 the Ronin Network bridge (connecting Axie Infinity sidechain to Ethereum) suffered the largest cryptocurrency theft in history when attackers compromised validator node private keys, gaining control of 5 of 9 validators and using the majority to approve fraudulent withdrawals of 173,600 ETH and 25.5 million USDC ($624M total). The"
+      },
+      {
+        "incident_name": "Poly Network",
+        "date": "2021-08-10",
+        "amount_lost_usd": 611000000.0,
+        "chain": "Ethereum, BSC, Polygon",
+        "why_money_was_lost": "Access Control - Improper Access Control",
+        "description": "Poly Network was exploited for $611M on August 10, 2021 across Ethereum ($273M), BSC ($253M) and Polygon ($85M) via an access control and cryptography vulnerability in cross-chain bridge contracts. The attacker voluntarily returned nearly all funds within 15 days, keeping only transaction fees."
+      },
+      {
+        "incident_name": "Binance Bridge",
+        "date": "2022-10-06",
+        "amount_lost_usd": 570000000.0,
+        "chain": "BSC",
+        "why_money_was_lost": "Bridge & Cross-Chain - Proof Verifier Bug",
+        "description": "On October 4-6, 2022 the BNB Chain's BSC Token Hub bridge (connecting BEP2 and BEP20) was exploited via incomplete Merkle proof verification in the bridge contract, allowing an attacker to forge proofs and mint 2 million BNB (~$570 million). Binance paused the chain on October 6; roughly $137M bridged out before containment; $433M remained frozen."
+      },
+      {
+        "incident_name": "Portal",
+        "date": "2022-02-02",
+        "amount_lost_usd": 326000000.0,
+        "chain": "Solana",
+        "why_money_was_lost": "Input Validation - Signature Verification Flaw",
+        "description": "On February 2, 2022, attackers exploited Wormhole Portal by using a deprecated insecure signature verification function to mint 120,000 wrapped ETH on Solana without locking equivalent collateral on Ethereum, then redeemed for real ETH."
+      },
+      {
+        "incident_name": "Liquid Network",
+        "date": "2026-09-06",
+        "amount_lost_usd": 320000000.0,
+        "chain": "Liquid",
+        "why_money_was_lost": "Bridge & Cross-Chain - Unbacked Cross-Chain Mint",
+        "description": "An actor exploited a software vulnerability in Elements, the software underlying Liquid, to create approximately 4,000 L-BTC without corresponding BTC backing. The unbacked L-BTC was transferred to SideSwap’s peg-out service, where it was indistinguishable from legitimately backed L-BTC. SideSwap processed a valid peg-out and burned the L-BTC, caus"
+      }
+    ]
+  },
+  {
+    "title": "Crypto Malware, Fake Apps & Clipboard Hijackers",
+    "target_audience": "Individual User",
+    "severity": "Critical",
+    "short_summary": "Trojanized downloads (fake wallet apps, cracked software, fake Zoom/job-test scripts) steal browser wallet files, keystrokes, or silently swap copied wallet addresses in your clipboard.",
+    "what_not_to_do": [
+      "Never download crypto wallets from unofficial links, Telegram files, or sketchy app-store clones.",
+      "Never run cracked software, pirated games, or unknown scripts/code from 'job interviews' on a computer that holds crypto.",
+      "Never paste a wallet address and hit Send without checking the characters."
+    ],
+    "what_to_do_instead": [
+      "Download wallet apps only via links from the official project website and verify publisher names.",
+      "Always check the first 6 and last 6 characters of a pasted wallet address before sending.",
+      "Use a hardware wallet so even a malware-infected PC cannot sign transactions without physical button confirmation."
+    ],
+    "what_happens_if_wrong": "Infostealer malware silently extracts your browser's encrypted wallet vault and passwords, or clipboard malware swaps your friend's address for the hacker's address the instant you hit Paste, sending your money straight to the attacker.",
+    "id": "malware_infostealer",
+    "incident_count": 120,
+    "total_documented_loss_usd": 0,
+    "notable_real_examples": [
+      {
+        "incident_name": "main-myetherwallet.com",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Phishing targeting MyEtherWallet: Fake MyEtherWallet. https://www.virustotal.com/#/url/29a35e2e385f7985fcf38908592c3a4bbbf6c33ee3e6218c003a337a04e353d9/detection",
+        "description": "Fake MyEtherWallet. https://www.virustotal.com/#/url/29a35e2e385f7985fcf38908592c3a4bbbf6c33ee3e6218c003a337a04e353d9/detection"
+      },
+      {
+        "incident_name": "cryptofaze.com",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Scamming targeting Trust-Trading: Hosting malware and trust-trading giveaway - https://www.virustotal.com/#/url/1de58e06c29556e5b4e81f5af8fa83b30fc17069a9f6a6d485edcf40b9d63aab/detection",
+        "description": "Hosting malware and trust-trading giveaway - https://www.virustotal.com/#/url/1de58e06c29556e5b4e81f5af8fa83b30fc17069a9f6a6d485edcf40b9d63aab/detection"
+      },
+      {
+        "incident_name": "xn--metherwalle-uib05k.com",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Phishing targeting MyEtherWallet: Fake MyEtherWallet - IDN homograph attack domain - https://www.virustotal.com/#/file/4556e47fcd2514cecd24501e5839e73f80e29154b7a18d913232579cd2ab7dcf/relations",
+        "description": "Fake MyEtherWallet - IDN homograph attack domain - https://www.virustotal.com/#/file/4556e47fcd2514cecd24501e5839e73f80e29154b7a18d913232579cd2ab7dcf/relations"
+      },
+      {
+        "incident_name": "electrum.ink",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Phishing targeting Electrum: Fake Electrum site. Hosting https://www.virustotal.com/#/url/d8ba0e021d4bd8aade2d453a0d6254514d12d9a31b2f0231dd0c69eb0b04ccec/detection",
+        "description": "Fake Electrum site. Hosting https://www.virustotal.com/#/url/d8ba0e021d4bd8aade2d453a0d6254514d12d9a31b2f0231dd0c69eb0b04ccec/detection"
+      },
+      {
+        "incident_name": "jax-x.com",
+        "date": "",
+        "amount_lost_usd": null,
+        "chain": "Multi-chain",
+        "why_money_was_lost": "Phishing targeting Jaxx: Fake JAXX wallet - https://www.virustotal.com/#/url/3a0e85584ae987357fa5b04a4411d4ca015326f5966443a418bb7332ffaa3d4f/detection",
+        "description": "Fake JAXX wallet - https://www.virustotal.com/#/url/3a0e85584ae987357fa5b04a4411d4ca015326f5966443a418bb7332ffaa3d4f/detection"
+      }
+    ]
+  },
+  {
+    "title": "Website / DNS Hijacks & Compromised Frontends",
+    "target_audience": "Individual & DeFi User",
+    "severity": "High",
+    "short_summary": "Hackers compromise a legitimate project's website, DNS, or hosting so the real URL suddenly serves a wallet-draining popup to unsuspecting users.",
+    "what_not_to_do": [
+      "Never blindly sign a transaction just because the URL looks correct, even real websites can get hijacked.",
+      "Never approve an unexpected 'Claim' or 'Upgrade' popup on a site you normally use."
+    ],
+    "what_to_do_instead": [
+      "Always read the exact contract address and token transfer simulation in your wallet before clicking Confirm.",
+      "Check official Discord/X announcements if a trusted site suddenly asks for unusual wallet permissions."
+    ],
+    "what_happens_if_wrong": "Even though you visited the real bookmark, the hijacked website swaps the normal swap button for a drainer transaction. Clicking Confirm sends your wallet balance straight to the hacker.",
+    "id": "frontend_dns_hijack",
+    "incident_count": 117,
+    "total_documented_loss_usd": 7988718067.0,
+    "notable_real_examples": [
+      {
+        "incident_name": "Binance CEX",
+        "date": "2026-10-29",
+        "amount_lost_usd": 6360000000.0,
+        "chain": "Ethereum, Bitcoin, TRON, Avalanche, Optimism, Arbitrum, Base",
+        "why_money_was_lost": "Frontend & Infrastructure - Key Leaked via Infrastructure",
+        "description": "On October 29, attackers exploited Binance’s operational infrastructure to execute unauthorized withdrawals across multiple blockchains, resulting in approximately $6.3 billion in losses. Binance’s preliminary investigation identified a potentially compromised DevOps engineer’s laptop that allowed access to a service container, with no evidence of "
+      },
+      {
+        "incident_name": "Drift Trade",
+        "date": "2026-04-01",
+        "amount_lost_usd": 295000000.0,
+        "chain": "Solana",
+        "why_money_was_lost": "Access Control - Proxy Upgrade Hijack",
+        "description": "On April 1, 2026, Drift Protocol on Solana was exploited for ~$295M when attackers tricked Security Council members into pre-signing transactions via Solana durable nonces, handing over admin control. Attackers whitelisted a worthless fake token (CVT) as collateral, deposited 500M CVT, and withdrew $285M in real assets (USDC, SOL, ETH) in ~12 minut"
+      },
+      {
+        "incident_name": "Mixin Network",
+        "date": "2023-09-23",
+        "amount_lost_usd": 200000000.0,
+        "chain": "Mixin",
+        "why_money_was_lost": "Frontend & Infrastructure - Database Breach",
+        "description": "On September 23, 2023, Mixin Network suffered a $200M hack when a cloud service provider's database containing hot wallet credentials was breached, allowing attackers to drain wallets of ETH, BTC, and USDT."
+      },
+      {
+        "incident_name": "Badger DAO",
+        "date": "2021-12-02",
+        "amount_lost_usd": 120000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Frontend & Infrastructure - CDN Compromise",
+        "description": "On December 2, 2021, Badger DAO suffered a $120M hack when an attacker used a compromised Cloudflare API key to inject malicious code into the frontend. Users unknowingly approved token transfers via spoofed UI, allowing the attacker to drain approximately 2,100 BTC and 151 ETH from ~200 accounts."
+      },
+      {
+        "incident_name": "Atomic Wallet",
+        "date": "2023-06-03",
+        "amount_lost_usd": 100000000.0,
+        "chain": "Ethereum, Tron, BSC, Bitcoin, Polkadot, Avalanche",
+        "why_money_was_lost": "Frontend & Infrastructure - Supply Chain Attack",
+        "description": "On June 3, 2023, Atomic Wallet users lost over $100 million when attackers compromised the wallet application through a supply chain attack that injected malicious code to exfiltrate private keys. Approximately 5,500 wallets were affected across multiple chains."
+      }
+    ]
+  },
+  {
+    "title": "Fake Support DMs & Social Engineering",
+    "target_audience": "Individual User",
+    "severity": "Critical",
+    "short_summary": "Scammers pose as wallet support, Discord mods, recruiters, or friends to trick victims into sharing screen access, seed phrases, or signing malicious transactions.",
+    "what_not_to_do": [
+      "Never trust anyone who DMs you first on Discord, Telegram, Reddit, or X offering 'tech support'.",
+      "Never share your screen while your wallet or seed phrase is open.",
+      "Never rush into a transaction because someone creates artificial urgency."
+    ],
+    "what_to_do_instead": [
+      "Turn off DMs from non-friends on Discord and Telegram.",
+      "Only use official in-app support tickets from verified websites.",
+      "Verify urgent requests from friends/colleagues via a second independent channel (phone/video call)."
+    ],
+    "what_happens_if_wrong": "The fake 'support agent' guides you onto a phishing page or screen-share session, captures your recovery phrase or tricks you into transferring funds to a 'safe validation wallet', which is actually the scammer's wallet.",
+    "id": "impersonation_social_engineering",
+    "incident_count": 107,
+    "total_documented_loss_usd": 445325513.0,
+    "notable_real_examples": [
+      {
+        "incident_name": "Poloniex",
+        "date": "2023-11-10",
+        "amount_lost_usd": 126000000.0,
+        "chain": "Tron, Ethereum, Bitcoin",
+        "why_money_was_lost": "Social Engineering - Malware",
+        "description": "Poloniex hot wallet private keys compromised on November 10, 2023, draining $126M across Ethereum, Tron, and Bitcoin. Compromise likely via malware or social engineering. Justin Sun committed to full reimbursement."
+      },
+      {
+        "incident_name": "Nobitex",
+        "date": "2025-06-18",
+        "amount_lost_usd": 82000000.0,
+        "chain": "Tron, Ethereum, BSC, Avalanche, Arbitrum, Polygon, Bitcoin",
+        "why_money_was_lost": "Social Engineering - Malware",
+        "description": "Nobitex hot wallet private keys compromised on June 18, 2025, leading to $82-90M theft across blockchains. Attackers deliberately destroyed the stolen funds by sending to inaccessible addresses as a political statement."
+      },
+      {
+        "incident_name": "EasyFi",
+        "date": "2021-04-19",
+        "amount_lost_usd": 59000000.0,
+        "chain": "Polygon",
+        "why_money_was_lost": "Social Engineering - Malware",
+        "description": "On April 19, 2021 an attacker compromised EasyFi CEO Ankitt Gaur's admin machine with malware-tampered MetaMask to exfiltrate admin keys, then transferred 2.98M EASY tokens (~$75M) and drained ~$6M in stablecoins from liquidity pools. The incident was catalogued in Taylor Monahan's Lazarus/BlueNoroff research."
+      },
+      {
+        "incident_name": "Radiant V2",
+        "date": "2024-10-16",
+        "amount_lost_usd": 50000000.0,
+        "chain": "BSC, Arbitrum",
+        "why_money_was_lost": "Social Engineering - Blind Signing",
+        "description": "On 16 October 2024 attackers compromised three Radiant core contributors' devices with the INLETDRIFT macOS backdoor (delivered via Telegram impersonation of a former contractor) and manipulated the Safe{Wallet} front-end so signers saw legitimate data while signing malicious transactions, taking ownership of and draining Radiant lending markets on"
+      },
+      {
+        "incident_name": "CoinsPaid",
+        "date": "2023-07-22",
+        "amount_lost_usd": 37300000.0,
+        "chain": "",
+        "why_money_was_lost": "Social Engineering - Impersonation Scam",
+        "description": "Lazarus Group stole $37.3M from CoinsPaid via a 6-month social engineering campaign posing as recruiters. Attackers conducted fake job interviews and tricked an employee into installing JumpCloud Agent malware on their laptop, gaining access to operational systems and wallets."
+      }
+    ]
+  },
+  {
+    "title": "Private Key / Seed Phrase Compromise & Unsafe Storage",
+    "target_audience": "Individual User & Project",
+    "severity": "Critical",
+    "short_summary": "Storing seed phrases or private keys in cloud notes, screenshots, email, GitHub repos, or compromised servers exposes them to hackers who drain the wallet silently.",
+    "what_not_to_do": [
+      "Never take a photo/screenshot of your seed phrase or save it in Google Drive, iCloud, Notion, Notes, or email.",
+      "Never paste private keys into code repositories, AI chats, or online tools."
+    ],
+    "what_to_do_instead": [
+      "Write your seed phrase offline on paper or stamp it onto fire/water-resistant metal.",
+      "Store backups in separate physically secure locations and never let a camera see them."
+    ],
+    "what_happens_if_wrong": "If your cloud account, phone photo library, or computer is ever breached, automated bots scan for 12/24-word lists and private keys and empty your wallet while you sleep.",
+    "id": "private_key_seed_leak",
+    "incident_count": 102,
+    "total_documented_loss_usd": 4966987269.0,
+    "notable_real_examples": [
+      {
+        "incident_name": "LuBian",
+        "date": "2020-12-28",
+        "amount_lost_usd": 3500000000.0,
+        "chain": "Bitcoin",
+        "why_money_was_lost": "Key Compromise - Weak Key Generation",
+        "description": "On December 28, 2020, LuBian Bitcoin mining pool (6% of network hashrate in 2020) was hacked. An attacker exploited weak key generation in LuBian's infrastructure to brute-force private keys and steal 127,426 BTC (~$3.5B)."
+      },
+      {
+        "incident_name": "PlayDapp",
+        "date": "2024-02-09",
+        "amount_lost_usd": 290000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Key Compromise - Hot Wallet Key Compromised",
+        "description": "The PlayDapp deployer key was compromised via spear-phishing attack. The attacker added themselves as a minter for the PLA token contract and minted 1.79 billion tokens across two transactions (Feb 9 and Feb 12), valued at $290M."
+      },
+      {
+        "incident_name": "Wintermute",
+        "date": "2022-09-20",
+        "amount_lost_usd": 160000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Key Compromise - Weak Key Generation",
+        "description": "On September 20, 2022, Wintermute lost approximately $160 million from its Ethereum DeFi operations after an attacker compromised a privileged private key generated using the Profanity vanity-address tool. Profanity's weak 32-bit seed generation made private keys susceptible to brute-force reconstruction. Although Wintermute had moved ETH out of th"
+      },
+      {
+        "incident_name": "Vulcan Forged",
+        "date": "2021-12-13",
+        "amount_lost_usd": 140000000.0,
+        "chain": "Ethereum, Polygon",
+        "why_money_was_lost": "Key Compromise - Hot Wallet Key Compromised",
+        "description": "On December 13, 2021, Vulcan Forged's NFT marketplace suffered a $140M hack affecting 96 high-value wallets when Venly's semi-custodial servers were compromised. The attacker extracted credentials and exfiltrated ~4.5M PYR tokens from customer wallets. Vulcan Forged refunded 100% of losses within 24 hours."
+      },
+      {
+        "incident_name": "BXH",
+        "date": "2021-10-30",
+        "amount_lost_usd": 139000000.0,
+        "chain": "BSC",
+        "why_money_was_lost": "Key Compromise - Private Key Compromised",
+        "description": "Attacker gained access to BXH's administrative private key, allowing digital signature of a transaction transferring $139 million in tokens directly to the attacker's account. The details suggest an insider or compromised system with access to the admin key storage, making this likely an inside job or successful targeted malware infection."
+      }
+    ]
+  },
+  {
+    "title": "Centralized Exchange (CEX) Hacks & Custody Collapse",
+    "target_audience": "Exchange User",
+    "severity": "High",
+    "short_summary": "When you leave crypto on a centralized exchange or lending platform, you don't hold the private keys. If the exchange is hacked or goes bankrupt, customer funds can be frozen or lost.",
+    "what_not_to_do": [
+      "Never store your entire life savings long-term on a centralized exchange or high-yield CeFi lender.",
+      "Never reuse passwords or skip 2FA on exchange accounts."
+    ],
+    "what_to_do_instead": [
+      "Move long-term holdings to self-custody (hardware wallet) - 'Not your keys, not your coins'.",
+      "Use an authenticator app or hardware security key (not SMS) for exchange 2FA, and enable withdrawal address whitelisting."
+    ],
+    "what_happens_if_wrong": "If the exchange is hacked or insolvent, withdrawals are frozen immediately. You become an unsecured creditor in bankruptcy court and may wait years to recover only a fraction of your funds, or lose everything.",
+    "id": "cex_hack_custody_failure",
+    "incident_count": 67,
+    "total_documented_loss_usd": 3495257000.0,
+    "notable_real_examples": [
+      {
+        "incident_name": "Coincheck",
+        "date": "2018-01-26",
+        "amount_lost_usd": 534000000.0,
+        "chain": "NEM",
+        "why_money_was_lost": "Key Compromise - Hot Wallet Key Compromised",
+        "description": "On January 26, 2018, Coincheck announced hackers stole 523 million NEM coins from its internet-connected hot wallet, which lacked adequate security controls. The exchange began reimbursing approximately 260,000 affected users."
+      },
+      {
+        "incident_name": "Mt. Gox",
+        "date": "2014-02-07",
+        "amount_lost_usd": 470000000.0,
+        "chain": "Bitcoin",
+        "why_money_was_lost": "Key Compromise - Private Key Compromised",
+        "description": "Mt. Gox, the world's largest Bitcoin exchange, collapsed when it revealed that 850,000 BTC belonging to customers and the company were missing. The exchange had been incrementally hacked since at least 2011 when attackers gained access to the hot wallet, with hackers siphoning BTC over several years."
+      },
+      {
+        "incident_name": "Bitget",
+        "date": "2026-09-24",
+        "amount_lost_usd": 387000000.0,
+        "chain": "Ethereum, XRP, Tron, Zcash",
+        "why_money_was_lost": "Key Compromise - Hot Wallet Key Compromised",
+        "description": "Bitget detected unauthorized transfers involving a limited number of hot wallets at 18:31 UTC on September 24. Subsequent tracing identified approximately $387.5M transferred to attacker-controlled addresses across Ethereum and other EVM networks, XRP Ledger, Zcash and Tron. Bitget states that the incident has been contained and no further unauthor"
+      },
+      {
+        "incident_name": "KuCoin",
+        "date": "2020-09-29",
+        "amount_lost_usd": 281000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Key Compromise - Hot Wallet Key Compromised",
+        "description": "On September 25-26, 2020, attackers obtained the private keys to KuCoin's hot wallets and stole approximately $280 million. The Lazarus Group, working on behalf of North Korea, was attributed as the attacker. KuCoin recovered $235 million (84%) through on-chain tracking, contract upgrades, and law enforcement cooperation."
+      },
+      {
+        "incident_name": "Gate",
+        "date": "2018-04-21",
+        "amount_lost_usd": 235000000.0,
+        "chain": "",
+        "why_money_was_lost": "Key Compromise - Private Key Compromised",
+        "description": "Gate.io lost ~$230M on April 21, 2018 when North Korean hackers compromised exchange private keys. Attacker drained ~10.8K BTC, ~219K ETH, ~100M DOGE and other tokens. Gate concealed the breach until ZachXBT revealed it in 2024."
+      }
+    ]
+  },
+  {
+    "title": "Rug Pulls, Admin Drains & Exit Scams",
+    "target_audience": "DeFi / Token Investor",
+    "severity": "High",
+    "short_summary": "Dishonest project founders hype a new token or DeFi protocol, collect investor deposits, and then use admin backdoors or unlocked liquidity to drain all funds and disappear.",
+    "what_not_to_do": [
+      "Never ape significant money into anonymous, unaudited new tokens promising 10,000% APY.",
+      "Never invest in a project where a single founder wallet controls liquidity or can pause/drain contracts without a timelock."
+    ],
+    "what_to_do_instead": [
+      "Check if liquidity is locked, contract ownership is renounced or behind a multi-sig + timelock, and whether reputable audits exist.",
+      "Never risk more than you can afford to lose on new, unproven tokens."
+    ],
+    "what_happens_if_wrong": "The developers pull all ETH/USDC out of the liquidity pool or mint billions of tokens and dump them. The token price crashes 99.9% in seconds, leaving you holding worthless coins nobody will buy.",
+    "id": "rug_pull_exit_scam",
+    "incident_count": 42,
+    "total_documented_loss_usd": 284680316.0,
+    "notable_real_examples": [
+      {
+        "incident_name": "AnubisDAO",
+        "date": "2021-10-29",
+        "amount_lost_usd": 60000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Rugpull - Admin Drain",
+        "description": "AnubisDAO collected 13,556 ETH (~$60M) from investors in October 2021 but redirected all funds to attacker wallets within 20 hours. Funds were later laundered through Tornado Cash in July 2023."
+      },
+      {
+        "incident_name": "Meerkat Finance",
+        "date": "2021-03-04",
+        "amount_lost_usd": 31000000.0,
+        "chain": "BSC",
+        "why_money_was_lost": "Rugpull - Admin Drain",
+        "description": "Meerkat Finance was drained one day after launch on March 4, 2021 when vaults containing $31M were compromised. The attacker exploited permissionless proxy initialization to gain admin control and drain funds, with the team later launching a 95%+ refund program."
+      },
+      {
+        "incident_name": "StableMagnet",
+        "date": "2021-06-23",
+        "amount_lost_usd": 27000000.0,
+        "chain": "BSC",
+        "why_money_was_lost": "Rugpull - Backdoor Contract",
+        "description": "StableMagnet team deployed an intentional smart contract backdoor hidden in unverified linked libraries (block explorer gap), enabling them to drain liquidity pools and steal tokens from wallets with active approvals."
+      },
+      {
+        "incident_name": "Coinbin",
+        "date": "2019-02-20",
+        "amount_lost_usd": 26000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Rugpull - Admin Drain",
+        "description": "Coinbin's former CEO (previously from acquired exchange Youbit) used his new position to steal over 100 ETH from an Ethereum wallet, claiming the key had been lost. The employee embezzlement forced the exchange into bankruptcy."
+      },
+      {
+        "incident_name": "Bald",
+        "date": "2023-08-02",
+        "amount_lost_usd": 23000000.0,
+        "chain": "Base",
+        "why_money_was_lost": "Rugpull - Liquidity Rug",
+        "description": "On 31 July 2023 the anonymous deployer of the BALD memecoin on Base removed the two-sided liquidity provided two days after launch, crashing the token roughly 90%."
+      }
+    ]
+  },
+  {
+    "title": "DAO Governance Attacks & Market Manipulation",
+    "target_audience": "DeFi / Token Investor",
+    "severity": "Medium",
+    "short_summary": "Attackers borrow or accumulate enough governance tokens to pass a malicious proposal that drains a DAO treasury, or manipulate thin markets to liquidate traders.",
+    "what_not_to_do": [
+      "Never ignore governance security (timelocks, quorum) when depositing into a DAO-controlled protocol.",
+      "Never use high leverage on illiquid tokens prone to sudden wicks and manipulation."
+    ],
+    "what_to_do_instead": [
+      "Favor protocols with governance timelocks and emergency guardians that give users time to exit.",
+      "Avoid high-leverage trading, especially on low-cap tokens."
+    ],
+    "what_happens_if_wrong": "A malicious proposal passes instantly and drains the protocol treasury, or a sudden manipulated price spike liquidates your leveraged position to $0 in seconds.",
+    "id": "governance_market_manipulation",
+    "incident_count": 36,
+    "total_documented_loss_usd": 385435844.0,
+    "notable_real_examples": [
+      {
+        "incident_name": "Beanstalk",
+        "date": "2022-04-17",
+        "amount_lost_usd": 181000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Governance - Flashloan Governance Attack",
+        "description": "An attacker flashloaned $1B+ from Aave, Uniswap, and SushiSwap to gain 2/3 governance voting power and execute malicious proposals (Bip18 to drain the protocol, Bip19 to donate to Ukraine as cover), stealing $181M in non-Bean assets."
+      },
+      {
+        "incident_name": "Bitget",
+        "date": "2025-04-20",
+        "amount_lost_usd": 100000000.0,
+        "chain": "",
+        "why_money_was_lost": "Market Manipulation - Market Maker Bot Exploited",
+        "description": "Bitget's market-making bot on the VOXEL/USDT futures pair malfunctioned on April 20, 2025, entering a predictable buy-low/sell-high loop. Traders exploited the pattern with high leverage to extract ~$100M before Bitget froze accounts and rolled back trades."
+      },
+      {
+        "incident_name": "BonkDAO",
+        "date": "2026-07-06",
+        "amount_lost_usd": 20000000.0,
+        "chain": "Solana",
+        "why_money_was_lost": "Governance - Malicious Proposal",
+        "description": "On July 6, 2026, attacker purchased enough BONK to control ~99.88% of governance votes, then passed proposal BIP #76 to drain 4.43T BONK from treasury. Missing timelocks and 1% quorum threshold enabled the attack."
+      },
+      {
+        "incident_name": "Drift Trade",
+        "date": "2022-05-11",
+        "amount_lost_usd": 14500000.0,
+        "chain": "Solana",
+        "why_money_was_lost": "Market Manipulation - Risk Parameter Abuse",
+        "description": "On May 11, 2022, Drift Protocol on Solana experienced three interconnected bugs: users could withdraw positive PnL without realizing losses, leverage increased with long-short imbalance, and insurance funds weren't isolated per market. LUNA collapse exposed these issues, causing $8.72M net withdrawal and $14.5M shortfall."
+      },
+      {
+        "incident_name": "dYdX V3",
+        "date": "2023-11-18",
+        "amount_lost_usd": 9000000.0,
+        "chain": "Ethereum",
+        "why_money_was_lost": "Market Manipulation - Risk Parameter Abuse",
+        "description": "On November 17-18, 2023, dYdX V3's insurance fund lost $9M via coordinated market manipulation in less-liquid SUSHI and YFI markets. The attacker built leveraged positions on dYdX, orchestrated spot market price surges, and triggered a liquidation cascade worth $38M notional to drain the insurance fund."
+      }
+    ]
+  },
+  {
+    "title": "Honeypot Tokens & Malicious Smart Contracts",
+    "target_audience": "Individual & DeFi User",
+    "severity": "High",
+    "short_summary": "Scammers deploy deceptive tokens with hidden code that lets anyone buy the token, but blocks everyone except the scammer from selling, or imposes a 99% sell tax.",
+    "what_not_to_do": [
+      "Never buy a random hype meme coin without checking its contract code and sellability first.",
+      "Never interact with random unsolicited tokens that mysteriously appear in your wallet."
+    ],
+    "what_to_do_instead": [
+      "Run unknown token contracts through a honeypot checker (like Token Sniffer, GoPlus, or Honeypot.is) before buying.",
+      "Ignore and hide random unsolicited airdrop tokens in your wallet."
+    ],
+    "what_happens_if_wrong": "You buy the token and watch the chart skyrocket, only to discover your 'Sell' transaction always fails with an error. Your money is permanently trapped inside the scammer's contract.",
+    "id": "malicious_token_honeypot",
+    "incident_count": 0,
+    "total_documented_loss_usd": 0,
+    "notable_real_examples": []
+  },
+  {
+    "title": "Wrong Network, Typo, Missing Memo/Tag & Address Poisoning",
+    "target_audience": "Individual User",
+    "severity": "High",
+    "short_summary": "User-side transfer mistakes: sending tokens on an unsupported blockchain network, omitting a required exchange Memo/Tag, or copying a scammer's lookalike address from transaction history ('address poisoning').",
+    "what_not_to_do": [
+      "Never copy-paste recipient addresses from your wallet's recent transaction history (scammers send $0 dusting transactions from lookalike addresses).",
+      "Never send a large transfer without sending a small test transaction first.",
+      "Never skip the Memo/Destination Tag when depositing XRP, XLM, TON, or ATOM to an exchange."
+    ],
+    "what_to_do_instead": [
+      "Use your wallet's Address Book for frequent addresses and verify the ENTIRE address (not just first/last 4 characters).",
+      "Always verify that the sending network and receiving network match exactly.",
+      "Send a small test amount first for any large transfer."
+    ],
+    "what_happens_if_wrong": "Your crypto is sent irreversibly to the wrong chain, an unrecoverable burn address, or an address-poisoning scammer's wallet. Unlike bank transfers, there is no 'Undo' button.",
+    "id": "wrong_network_address_error",
+    "incident_count": 0,
+    "total_documented_loss_usd": 0,
+    "notable_real_examples": []
+  }
+]
