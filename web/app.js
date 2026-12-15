@@ -46,6 +46,11 @@
     tabPanels.forEach((p) => {
       p.classList.toggle("active", p.id === "tab-" + tabName);
     });
+    const fw = document.getElementById("floating-wallet");
+    if (fw) {
+      const arenaVisible = !document.getElementById("quiz-arena").classList.contains("hidden");
+      fw.classList.toggle("hidden", !(tabName === "quiz" && arenaVisible));
+    }
   }
   navTabs.forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
@@ -75,6 +80,12 @@
   const elProgress = document.getElementById("hud-progress");
   const elStreak = document.getElementById("hud-streak");
   const elStatus = document.getElementById("hud-status");
+  const elFloatWallet = document.getElementById("floating-wallet");
+  const elFwBalance = document.getElementById("fw-balance");
+  const elFwDelta = document.getElementById("fw-delta");
+  const elFwBarFill = document.getElementById("fw-bar-fill");
+  const elFwProgress = document.getElementById("fw-progress");
+  const elFwStreak = document.getElementById("fw-streak");
 
   const elScenarioCard = document.getElementById("scenario-card");
   const elOutcomePanel = document.getElementById("outcome-panel");
@@ -195,6 +206,7 @@
     elStart.classList.add("hidden");
     elResults.classList.add("hidden");
     elArena.classList.remove("hidden");
+    if (elFloatWallet) elFloatWallet.classList.remove("hidden");
 
     updateHud(0, "neutral");
     renderQuestion();
@@ -207,7 +219,9 @@
       const p = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - p, 3);
       const cur = fromVal + (toVal - fromVal) * eased;
-      elBalance.textContent = fmtExact(cur);
+      const formatted = fmtExact(cur);
+      elBalance.textContent = formatted;
+      if (elFwBalance) elFwBalance.textContent = formatted;
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
@@ -267,14 +281,27 @@
   }
 
   function updateHud(lossAmount, state) {
-    elProgress.textContent = `${Math.min(currentIdx + 1, activeQuestions.length)} / ${activeQuestions.length}`;
+    const progText = `${Math.min(currentIdx + 1, activeQuestions.length)} / ${activeQuestions.length}`;
+    elProgress.textContent = progText;
     elStreak.textContent = `${streak} 🔥`;
     const pct = Math.max(0, (walletBalance / startBalance) * 100);
     elBarFill.style.width = pct + "%";
     elBarFill.classList.toggle("low", pct <= 45);
 
+    if (elFwProgress) elFwProgress.textContent = `${Math.min(currentIdx + 1, activeQuestions.length)}/${activeQuestions.length}`;
+    if (elFwStreak) elFwStreak.textContent = `${streak}🔥`;
+    if (elFwBarFill) {
+      elFwBarFill.style.width = pct + "%";
+      elFwBarFill.classList.toggle("low", pct <= 45);
+    }
+
     elHud.classList.remove("hud-danger", "hud-safe", "nudge");
     void elHud.offsetWidth; // restart animation cleanly
+    if (elFloatWallet) {
+      elFloatWallet.classList.remove("fw-danger", "fw-safe", "nudge");
+      void elFloatWallet.offsetWidth;
+    }
+
     if (state === "danger") {
       elHud.classList.add("hud-danger", "nudge");
       elDelta.textContent = `-${fmtExact(lossAmount)}`;
@@ -283,14 +310,23 @@
       elDelta.classList.add("pop");
       elStatus.textContent = walletBalance <= 0 ? "WALLET WIPED" : "DRAINED";
       elStatus.className = "status-pill status-rekt";
+      if (elFloatWallet) elFloatWallet.classList.add("fw-danger", "nudge");
+      if (elFwDelta) {
+        elFwDelta.textContent = `-${fmtExact(lossAmount)}`;
+        elFwDelta.classList.remove("hidden");
+      }
     } else if (state === "safe") {
       elHud.classList.add("hud-safe");
       elDelta.classList.add("hidden");
       elStatus.textContent = "PROTECTED";
       elStatus.className = "status-pill status-safe";
+      if (elFloatWallet) elFloatWallet.classList.add("fw-safe");
+      if (elFwDelta) elFwDelta.classList.add("hidden");
     } else {
       elBalance.textContent = fmtExact(walletBalance);
+      if (elFwBalance) elFwBalance.textContent = fmtExact(walletBalance);
       elDelta.classList.add("hidden");
+      if (elFwDelta) elFwDelta.classList.add("hidden");
       elStatus.textContent = "PROTECTED";
       elStatus.className = "status-pill status-safe";
     }
@@ -346,6 +382,7 @@
     });
 
     elProgress.textContent = `${currentIdx + 1} / ${activeQuestions.length}`;
+    if (elFwProgress) elFwProgress.textContent = `${currentIdx + 1}/${activeQuestions.length}`;
   }
 
   function handleAnswer(q, opt, clickedBtn, stake, renderedOptions) {
@@ -473,6 +510,7 @@
   function showResults() {
     clearTimeout(bankruptTimer);
     elArena.classList.add("hidden");
+    if (elFloatWallet) elFloatWallet.classList.add("hidden");
     elResults.classList.remove("hidden");
 
     const wipedOut = walletBalance <= 0;

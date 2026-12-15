@@ -167,6 +167,103 @@ body {
   pointer-events: none;
   animation: floatDelta 1100ms var(--ease-spring) forwards;
 }
+
+/* Floating Live Wallet Pill */
+.floating-wallet {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 80;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 11px 15px 10px;
+  min-width: 228px;
+  box-shadow: 0 12px 32px rgba(31, 36, 48, 0.12), 0 2px 8px rgba(31, 36, 48, 0.05);
+  animation: popIn 0.35s var(--ease-spring);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.floating-wallet.fw-danger {
+  border-color: var(--coral-border);
+  background: rgba(255, 245, 245, 0.96);
+  box-shadow: 0 12px 32px rgba(217, 83, 79, 0.2);
+}
+.floating-wallet.fw-safe {
+  border-color: var(--safe-border);
+  background: rgba(242, 252, 247, 0.96);
+  box-shadow: 0 12px 32px rgba(37, 133, 90, 0.16);
+}
+.fw-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+.fw-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--primary-soft);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.fw-info { flex: 1; min-width: 0; }
+.fw-top { display: flex; align-items: center; gap: 6px; }
+.fw-label {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.fw-delta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--coral);
+  background: var(--coral-soft);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.fw-balance {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+.fw-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+.fw-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.fw-streak { color: var(--amber); background: var(--amber-soft); }
+.fw-bar-track {
+  height: 5px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.fw-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #34a873, #5b6ee1);
+  border-radius: 999px;
+  transition: width 0.65s var(--ease-spring), background 0.4s ease;
+}
+.fw-bar-fill.low { background: linear-gradient(90deg, #e05a5a, #f0a44b); }
 .confetti-dot {
   position: fixed;
   width: 9px;
@@ -1021,4 +1118,12 @@ body {
   }
   .count-picker { padding: 14px 16px; }
   .count-pill { min-width: 54px; padding: 8px 8px; font-size: 0.82rem; }
+  .floating-wallet {
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    min-width: 0;
+    padding: 9px 13px 8px;
+  }
+  .main-content { padding-bottom: 92px; }
 }
