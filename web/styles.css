@@ -237,9 +237,10 @@ body {
 }
 .fw-meta {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 .fw-chip {
   font-family: 'JetBrains Mono', monospace;
@@ -250,7 +251,128 @@ body {
   padding: 2px 7px;
   border-radius: 999px;
 }
+.fw-timer { color: var(--primary); background: var(--primary-soft); }
 .fw-streak { color: var(--amber); background: var(--amber-soft); }
+
+/* Anti-copy protection on active quiz cards */
+.no-copy {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Publish & Share Box on Results Screen */
+.share-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 26px;
+  text-align: center;
+}
+.share-box-title {
+  font-weight: 800;
+  font-size: 1.02rem;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.share-box-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+.share-name-row {
+  max-width: 360px;
+  margin: 0 auto 14px;
+}
+.share-name-input {
+  width: 100%;
+  text-align: center;
+  background: var(--surface);
+}
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.share-btn {
+  padding: 10px 16px;
+  font-size: 0.86rem;
+  border-radius: 12px;
+}
+.share-status {
+  margin-top: 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--safe);
+}
+
+/* Shared Published Result Banner (?r=...) */
+.shared-banner {
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #f3f5ff 100%);
+  border: 1.5px solid var(--primary-border);
+  animation: popIn 0.42s var(--ease-spring);
+}
+.shared-banner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.shared-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.shared-close {
+  background: var(--bg-subtle);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+.shared-close:hover { background: var(--border); color: var(--text); }
+.shared-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.shared-emoji { font-size: 2.5rem; line-height: 1; }
+.shared-headline { font-size: 1.3rem; font-weight: 800; margin-bottom: 2px; }
+.shared-sub { font-size: 0.88rem; color: var(--text-secondary); font-weight: 600; }
+.shared-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.shared-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.shared-stat-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.shared-actions { display: flex; justify-content: flex-start; }
 .fw-bar-track {
   height: 5px;
   background: var(--bg-subtle);

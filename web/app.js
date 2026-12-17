@@ -78,6 +78,7 @@
   const elDelta = document.getElementById("wallet-delta");
   const elBarFill = document.getElementById("wallet-bar-fill");
   const elProgress = document.getElementById("hud-progress");
+  const elTimer = document.getElementById("hud-timer");
   const elStreak = document.getElementById("hud-streak");
   const elStatus = document.getElementById("hud-status");
   const elFloatWallet = document.getElementById("floating-wallet");
@@ -85,7 +86,44 @@
   const elFwDelta = document.getElementById("fw-delta");
   const elFwBarFill = document.getElementById("fw-bar-fill");
   const elFwProgress = document.getElementById("fw-progress");
+  const elFwTimer = document.getElementById("fw-timer");
   const elFwStreak = document.getElementById("fw-streak");
+
+  // Timer state
+  let quizStartTime = 0;
+  let elapsedSeconds = 0;
+  let timerInterval = null;
+  let lastResultData = null;
+
+  function formatDuration(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const mins = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+  }
+
+  function startQuizTimer() {
+    clearInterval(timerInterval);
+    quizStartTime = Date.now();
+    elapsedSeconds = 0;
+    const initial = "00:00";
+    if (elTimer) elTimer.textContent = initial;
+    if (elFwTimer) elFwTimer.textContent = `⏱ ${initial}`;
+    timerInterval = setInterval(() => {
+      elapsedSeconds = Math.floor((Date.now() - quizStartTime) / 1000);
+      const txt = formatDuration(elapsedSeconds);
+      if (elTimer) elTimer.textContent = txt;
+      if (elFwTimer) elFwTimer.textContent = `⏱ ${txt}`;
+    }, 500);
+  }
+
+  function stopQuizTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      elapsedSeconds = Math.max(1, Math.floor((Date.now() - quizStartTime) / 1000));
+    }
+  }
 
   const elScenarioCard = document.getElementById("scenario-card");
   const elOutcomePanel = document.getElementById("outcome-panel");
@@ -207,7 +245,10 @@
     elResults.classList.add("hidden");
     elArena.classList.remove("hidden");
     if (elFloatWallet) elFloatWallet.classList.remove("hidden");
+    const sharedBanner = document.getElementById("shared-result-banner");
+    if (sharedBanner) sharedBanner.classList.add("hidden");
 
+    startQuizTimer();
     updateHud(0, "neutral");
     renderQuestion();
   }
@@ -509,12 +550,14 @@
 
   function showResults() {
     clearTimeout(bankruptTimer);
+    stopQuizTimer();
     elArena.classList.add("hidden");
     if (elFloatWallet) elFloatWallet.classList.add("hidden");
     elResults.classList.remove("hidden");
 
     const wipedOut = walletBalance <= 0;
     const pct = Math.round((correctCount / activeQuestions.length) * 100);
+    const timeStr = formatDuration(elapsedSeconds);
     const kickerEl = document.querySelector(".result-kicker");
     let rank = "Totally Rekt";
     let emoji = "💀";
@@ -524,21 +567,21 @@
       if (kickerEl) kickerEl.textContent = "GAME OVER: WALLET WIPED TO $0";
       rank = "Bankrupt - Wiped to $0";
       emoji = "💀";
-      summary = `Your entire simulated ${fmtExact(startBalance)} wallet hit $0 after ${missedQuestions.length} costly mistakes, forcing an immediate Game Over, just like real crypto when your balance is drained. Review the traps that caught you and try again!`;
+      summary = `Your entire simulated ${fmtExact(startBalance)} wallet hit $0 after ${missedQuestions.length} costly mistakes in ${timeStr}, forcing an immediate Game Over, just like real crypto when your balance is drained. Review the traps that caught you and try again!`;
     } else {
       if (kickerEl) kickerEl.textContent = "SIMULATION COMPLETE";
       if (pct === 100) {
         rank = "Hardware Wallet Legend";
         emoji = "🏆";
-        summary = "Flawless survival! You spotted every single phishing trap, drainer, honeypot, and custody risk without losing a cent.";
+        summary = `Flawless survival in ${timeStr}! You spotted every single trap without losing a cent.`;
       } else if (pct >= 80) {
         rank = "Crypto Security Pro";
         emoji = "🛡️";
-        summary = "Strong instincts! You dodged almost every trap. Patch the few blind spots below and you'll be rock solid.";
+        summary = `Strong instincts (${timeStr})! You dodged almost every trap. Patch the few blind spots below and you'll be rock solid.`;
       } else if (pct >= 55) {
         rank = "Cautious Newbie";
         emoji = "⚠️";
-        summary = "You survived some traps, but a few realistic scams still cost you money. Review what caught you before using real funds.";
+        summary = `You survived some traps in ${timeStr}, but a few realistic scams still cost you money. Review what caught you before using real funds.`;
       }
     }
 
@@ -548,7 +591,27 @@
     document.getElementById("res-wallet").textContent = fmtExact(walletBalance);
     document.getElementById("res-score").textContent = `${correctCount} / ${activeQuestions.length} (${pct}%)`;
     document.getElementById("res-lost").textContent = `-${fmtExact(totalLost)}`;
+    const resTimeEl = document.getElementById("res-time");
+    if (resTimeEl) resTimeEl.textContent = timeStr;
     document.getElementById("res-streak").textContent = `${bestStreak} 🔥`;
+
+    lastResultData = {
+      mode: currentGameType === "pro" ? "Pro Gauntlet" : "Newbie Mode",
+      gameType: currentGameType,
+      rank,
+      emoji,
+      correct: correctCount,
+      total: activeQuestions.length,
+      pct,
+      wallet: walletBalance,
+      start: startBalance,
+      lost: totalLost,
+      time: elapsedSeconds,
+      timeStr,
+      streak: bestStreak
+    };
+    const shareStatusEl = document.getElementById("share-status");
+    if (shareStatusEl) shareStatusEl.classList.add("hidden");
 
     const missedSec = document.getElementById("missed-section");
     const missedList = document.getElementById("missed-list");
@@ -690,7 +753,227 @@
   reasonSelect.addEventListener("change", renderExplorer);
   sourceSelect.addEventListener("change", renderExplorer);
 
+  // ==================== ANTI-COPY PROTECTION DURING QUIZ ====================
+  function blockQuizCopy(e) {
+    if (!elArena.classList.contains("hidden")) {
+      e.preventDefault();
+      showAnswerFeedback(false, "🔒 Copying quiz questions is disabled!");
+    }
+  }
+  ["copy", "cut", "contextmenu", "dragstart"].forEach((evt) => {
+    elScenarioCard.addEventListener(evt, blockQuizCopy);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (elArena.classList.contains("hidden")) return;
+    if ((e.ctrlKey || e.metaKey) && ["c", "x", "a"].includes(e.key.toLowerCase())) {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag !== "INPUT" && tag !== "TEXTAREA") {
+        e.preventDefault();
+        showAnswerFeedback(false, "🔒 Copying quiz questions is disabled!");
+      }
+    }
+  });
+
+  // ==================== PUBLISH & SHARE RESULTS ====================
+  function getSharePlayerName() {
+    const inp = document.getElementById("share-name");
+    return (inp ? inp.value.trim() : "") || "Anonymous";
+  }
+
+  function encodeResultPayload(data) {
+    const compact = {
+      n: getSharePlayerName().slice(0, 28),
+      m: data.mode,
+      g: data.gameType,
+      r: data.rank,
+      e: data.emoji,
+      c: data.correct,
+      t: data.total,
+      w: data.wallet,
+      s: data.start,
+      d: data.time,
+      k: data.streak
+    };
+    const jsonStr = JSON.stringify(compact);
+    const bytes = new TextEncoder().encode(jsonStr);
+    let bin = "";
+    bytes.forEach((b) => (bin += String.fromCharCode(b)));
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeResultPayload(code) {
+    try {
+      const b64 = code.replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      const jsonStr = new TextDecoder().decode(bytes);
+      return JSON.parse(jsonStr);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function buildShareUrl(data) {
+    const base = window.location.origin + window.location.pathname;
+    return `${base}?r=${encodeResultPayload(data)}`;
+  }
+
+  function setShareStatus(msg) {
+    const el = document.getElementById("share-status");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+  }
+
+  async function copyToClipboard(text, okMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setShareStatus(okMsg);
+      showAnswerFeedback(true, okMsg);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      setShareStatus(okMsg);
+      showAnswerFeedback(true, okMsg);
+    }
+  }
+
+  function downloadResultPng(data) {
+    const player = getSharePlayerName();
+    const canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    const ctx = canvas.getContext("2d");
+
+    const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+    grad.addColorStop(0, "#f8f7f4");
+    grad.addColorStop(1, "#eef1fd");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1200, 630);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#e2e5f0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(50, 45, 1100, 540, 28);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#eef0fd";
+    ctx.beginPath();
+    ctx.roundRect(90, 82, 360, 42, 21);
+    ctx.fill();
+    ctx.fillStyle = "#5b6ee1";
+    ctx.font = "700 18px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`DON'T GET REKT  •  ${data.mode.toUpperCase()}`, 112, 109);
+
+    ctx.fillStyle = "#1f2430";
+    ctx.font = "800 44px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`${data.emoji}  ${data.rank}`, 90, 190);
+
+    ctx.fillStyle = "#525b6e";
+    ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`Player: ${player}  •  Completed in ${data.timeStr}`, 90, 236);
+
+    const stats = [
+      { label: "FINAL WALLET", val: fmtExact(data.wallet), color: data.wallet > 0 ? "#25855a" : "#d9534f" },
+      { label: "SURVIVAL SCORE", val: `${data.correct}/${data.total} (${data.pct}%)`, color: "#1f2430" },
+      { label: "TIME TAKEN", val: data.timeStr, color: "#5b6ee1" },
+      { label: "BEST STREAK", val: `${data.streak} 🔥`, color: "#c97a16" }
+    ];
+    stats.forEach((st, i) => {
+      const x = 90 + i * 260;
+      const y = 285;
+      ctx.fillStyle = "#f8f7f4";
+      ctx.strokeStyle = "#e6e3da";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x, y, 240, 145, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#7c8598";
+      ctx.font = "700 16px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(st.label, x + 20, y + 42);
+
+      ctx.fillStyle = st.color;
+      ctx.font = "800 30px 'JetBrains Mono', monospace";
+      ctx.fillText(st.val, x + 20, y + 98);
+    });
+
+    ctx.fillStyle = "#7c8598";
+    ctx.font = "600 20px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("Can you beat this score? Try it free at misfoxie.github.io/crypto-safety-quiz", 90, 520);
+
+    const link = document.createElement("a");
+    link.download = `dont-get-rekt-${data.correct}of${data.total}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    setShareStatus("✅ Scorecard PNG downloaded! Share it anywhere.");
+    showAnswerFeedback(true, "📸 Scorecard PNG Downloaded!");
+  }
+
+  document.getElementById("btn-share-link").addEventListener("click", () => {
+    if (!lastResultData) return;
+    const url = buildShareUrl(lastResultData);
+    copyToClipboard(url, "✅ Shareable result link copied! Anyone who opens it sees your score.");
+  });
+
+  document.getElementById("btn-download-card").addEventListener("click", () => {
+    if (!lastResultData) return;
+    downloadResultPng(lastResultData);
+  });
+
+  document.getElementById("btn-copy-text").addEventListener("click", () => {
+    if (!lastResultData) return;
+    const p = getSharePlayerName();
+    const url = buildShareUrl(lastResultData);
+    const txt = `${lastResultData.emoji} I played Don't Get Rekt (${lastResultData.mode}) as ${p}!\nRank: ${lastResultData.rank}\nScore: ${lastResultData.correct}/${lastResultData.total} (${lastResultData.pct}%)\nFinal Wallet: ${fmtExact(lastResultData.wallet)} / ${fmtExact(lastResultData.start)}\nTime: ${lastResultData.timeStr} | Streak: ${lastResultData.streak}🔥\nCan you beat my score? ${url}`;
+    copyToClipboard(txt, "✅ Share text copied for X / Telegram / Discord!");
+  });
+
+  document.getElementById("btn-copy-bbcode").addEventListener("click", () => {
+    if (!lastResultData) return;
+    const p = getSharePlayerName();
+    const url = buildShareUrl(lastResultData);
+    const bb = `[b]Don't Get Rekt Result (${lastResultData.mode})[/b]\nPlayer: [b]${p}[/b] | Rank: [b]${lastResultData.rank}[/b]\nScore: [b]${lastResultData.correct}/${lastResultData.total} (${lastResultData.pct}%)[/b] | Final Wallet: [b]${fmtExact(lastResultData.wallet)}[/b] | Time: [b]${lastResultData.timeStr}[/b] | Best Streak: [b]${lastResultData.streak}[/b]\n[url=${url}]View my published result & try to beat it[/url]`;
+    copyToClipboard(bb, "✅ Bitcointalk BBCode copied! Paste it straight into the forum.");
+  });
+
+  function checkSharedResultInUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("r");
+    if (!code) return;
+    const d = decodeResultPayload(code);
+    if (!d || typeof d.c !== "number" || typeof d.t !== "number") return;
+    const pct = d.t > 0 ? Math.round((d.c / d.t) * 100) : 0;
+    document.getElementById("shared-emoji").textContent = d.e || "🏆";
+    document.getElementById("shared-headline").textContent = `${d.n || "Player"} scored ${d.c}/${d.t} (${pct}%)`;
+    document.getElementById("shared-sub").textContent = `${d.r || "Completed"} • ${d.m || "Survival Quiz"}`;
+    document.getElementById("shared-wallet").textContent = fmtExact(d.w || 0);
+    document.getElementById("shared-score").textContent = `${d.c} / ${d.t}`;
+    document.getElementById("shared-time").textContent = formatDuration(d.d || 0);
+    document.getElementById("shared-streak").textContent = `${d.k || 0} 🔥`;
+
+    const banner = document.getElementById("shared-result-banner");
+    banner.classList.remove("hidden");
+
+    document.getElementById("btn-close-shared").addEventListener("click", () => {
+      banner.classList.add("hidden");
+    });
+    document.getElementById("btn-beat-score").addEventListener("click", () => {
+      banner.classList.add("hidden");
+      if (d.g === "pro") switchTab("pro");
+      else switchTab("quiz");
+    });
+  }
+
   // Initial render
   renderReasons();
   renderExplorer();
+  checkSharedResultInUrl();
 })();

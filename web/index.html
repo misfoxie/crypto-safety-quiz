@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215e" />
+  <link rel="stylesheet" href="styles.css?v=20261217a" />
 </head>
 <body>
   <div id="fx-layer" aria-hidden="true"></div>
@@ -27,6 +27,7 @@
       </div>
       <div class="fw-meta">
         <span id="fw-progress" class="fw-chip">1/17</span>
+        <span id="fw-timer" class="fw-chip fw-timer">⏱ 00:00</span>
         <span id="fw-streak" class="fw-chip fw-streak">0🔥</span>
       </div>
     </div>
@@ -57,6 +58,30 @@
   </header>
 
   <main class="container main-content">
+    <!-- Shared Result Banner (shown when opening a ?r=... published result link) -->
+    <section id="shared-result-banner" class="card shared-banner hidden" aria-live="polite">
+      <div class="shared-banner-top">
+        <span class="shared-pill">🏅 PUBLISHED RESULT</span>
+        <button id="btn-close-shared" type="button" class="shared-close" aria-label="Close">✕</button>
+      </div>
+      <div class="shared-header">
+        <div id="shared-emoji" class="shared-emoji">🏆</div>
+        <div>
+          <h2 id="shared-headline" class="shared-headline">Player scored 17/17!</h2>
+          <div id="shared-sub" class="shared-sub">Hardware Wallet Legend • Newbie Mode</div>
+        </div>
+      </div>
+      <div class="shared-stats">
+        <div class="shared-stat"><span class="rs-label">FINAL WALLET</span><span id="shared-wallet" class="shared-stat-val">$10,000</span></div>
+        <div class="shared-stat"><span class="rs-label">SCORE</span><span id="shared-score" class="shared-stat-val">17 / 17</span></div>
+        <div class="shared-stat"><span class="rs-label">TIME TAKEN</span><span id="shared-time" class="shared-stat-val">01:20</span></div>
+        <div class="shared-stat"><span class="rs-label">BEST STREAK</span><span id="shared-streak" class="shared-stat-val">17 🔥</span></div>
+      </div>
+      <div class="shared-actions">
+        <button id="btn-beat-score" type="button" class="btn btn-primary">🔥 Try to Beat This Score →</button>
+      </div>
+    </section>
+
     <!-- ==================== TAB 1: SURVIVAL QUIZ ==================== -->
     <section id="tab-quiz" class="tab-panel active">
       <!-- Intro / Mode Selector -->
@@ -122,6 +147,10 @@
               <span id="hud-progress" class="hud-stat-val">1 / 17</span>
             </div>
             <div class="hud-stat">
+              <span class="hud-stat-label">TIME</span>
+              <span id="hud-timer" class="hud-stat-val mono">00:00</span>
+            </div>
+            <div class="hud-stat">
               <span class="hud-stat-label">SAFE STREAK</span>
               <span id="hud-streak" class="hud-stat-val">0 🔥</span>
             </div>
@@ -132,8 +161,8 @@
           </div>
         </div>
 
-        <!-- Scenario Card -->
-        <div id="scenario-card" class="card scenario-card">
+        <!-- Scenario Card (anti-copy protected during quiz) -->
+        <div id="scenario-card" class="card scenario-card no-copy">
           <div class="scenario-meta">
             <span id="q-difficulty" class="badge badge-beginner">BEGINNER</span>
             <span id="q-category" class="badge badge-cat">Phishing</span>
@@ -225,9 +254,29 @@
             <div id="res-lost" class="rs-val text-danger">$0</div>
           </div>
           <div class="result-stat-box">
+            <div class="rs-label">TIME TAKEN</div>
+            <div id="res-time" class="rs-val">00:00</div>
+          </div>
+          <div class="result-stat-box">
             <div class="rs-label">BEST STREAK</div>
             <div id="res-streak" class="rs-val">17 🔥</div>
           </div>
+        </div>
+
+        <!-- Publish & Share Results Box -->
+        <div class="share-box">
+          <div class="share-box-title">📤 Publish &amp; Share Your Result</div>
+          <p class="share-box-desc">Share a live result link, download a scorecard image, or copy formatted text for Bitcointalk / X.</p>
+          <div class="share-name-row">
+            <input type="text" id="share-name" class="input share-name-input" maxlength="28" placeholder="Your name or handle (optional, e.g. Satoshi)" />
+          </div>
+          <div class="share-buttons">
+            <button type="button" id="btn-share-link" class="btn btn-primary share-btn">🔗 Copy Result Link</button>
+            <button type="button" id="btn-download-card" class="btn btn-secondary share-btn">📸 Download Card (PNG)</button>
+            <button type="button" id="btn-copy-text" class="btn btn-secondary share-btn">📋 Copy Text (X/TG)</button>
+            <button type="button" id="btn-copy-bbcode" class="btn btn-secondary share-btn">💬 Copy Bitcointalk BBCode</button>
+          </div>
+          <div id="share-status" class="share-status hidden"></div>
         </div>
 
         <div id="missed-section" class="missed-section hidden">
@@ -312,6 +361,6 @@
   </footer>
 
   <script src="data/app_data.js?v=20261215b"></script>
-  <script src="app.js?v=20261215e"></script>
+  <script src="app.js?v=20261217a"></script>
 </body>
 </html>
